@@ -41,21 +41,82 @@ def encode_path(path: str) -> str:
     return quote(path, safe='/-_.~!$&\'()*+,;=:@?#%')
 
 
+def page_path(path: str) -> str:
+    """
+    شکل «نهایی» مسیر یک صفحه: همیشه با اسلش انتهایی ('/article/x/').
+
+    چرا اسلش انتهایی؟ صفحات ایستا به‌شکل پوشه ساخته می‌شوند
+    (dist/article/x/index.html). وب‌سرور برای آدرس بدون اسلش یک ریدایرکت 301
+    به آدرس با اسلش می‌دهد؛ پس آدرس «واقعی» هر صفحه همان نسخه‌ی با اسلش است.
+    اگر canonical / sitemap / لینک‌های داخلی نسخه‌ی بدون اسلش را اعلام کنند،
+    گوگل آدرس اعلام‌شده را ریدایرکت‌شونده می‌بیند و canonical دیگری انتخاب
+    می‌کند («Duplicate, Google chose different canonical than user»).
+
+    query و fragment و فایل‌هایی که پسوند دارند (sitemap.xml، logo.png) دست
+    نمی‌خورند.
+    """
+    if not path:
+        return '/'
+    if not path.startswith('/'):
+        path = '/' + path
+    base, sep, rest = path.partition('?')
+    base, hash_sep, fragment = base.partition('#')
+    last = base.rsplit('/', 1)[-1]
+    if base != '/' and not base.endswith('/') and '.' not in last:
+        base += '/'
+    result = base + (hash_sep + fragment if hash_sep else '')
+    if sep:
+        result += sep + rest
+    return result
+
+
 def absolute_url(path: str) -> str:
-    """آدرس کامل و encode‌شده‌ی یک مسیر داخلی."""
-    return f'{site_url()}{encode_path(path)}'
+    """آدرس کامل، encode‌شده و با اسلش انتهایی یک صفحه‌ی داخلی (canonical)."""
+    return f'{site_url()}{encode_path(page_path(path))}'
 
 
 def canonical_of(url: str) -> str:
     """
-    نسخه‌ی canonical یک آدرس کامل: بدون query string، بدون fragment و بدون
-    اسلش اضافه‌ی انتهایی (به‌جز خود صفحه‌ی اصلی).
+    نسخه‌ی canonical یک آدرس کامل: بدون query string، بدون fragment و با
+    اسلش انتهایی (به‌جز فایل‌هایی مثل sitemap.xml).
     """
     parts = urlsplit(url)
-    path = parts.path or '/'
-    if len(path) > 1 and path.endswith('/'):
-        path = path.rstrip('/')
-    return urlunsplit((parts.scheme, parts.netloc, encode_path(path), '', ''))
+    return urlunsplit((parts.scheme, parts.netloc, encode_path(page_path(parts.path or '/')), '', ''))
+
+
+_INTERNAL_LINK_RE = re.compile(
+    r"""(<a\b[^>]*?\bhref\s*=\s*)(["'])([^"']*)\2""", re.IGNORECASE
+)
+
+
+def normalize_internal_links(html: str) -> str:
+    """
+    لینک‌های داخلیِ داخل متن مقاله (که با CKEditor دستی درج شده‌اند) را به
+    آدرس نهایی (با اسلش انتهایی) تبدیل می‌کند تا هر لینک داخلی یک ریدایرکت
+    اضافه نسازد و سیگنال‌های canonical با هم هماهنگ بمانند.
+
+    فقط لینک‌هایی که به همین سایت اشاره می‌کنند، query/fragment ندارند و
+    پسوند فایل هم ندارند تغییر می‌کنند.
+    """
+    if not html or 'href' not in html:
+        return html
+
+    base = site_url()
+
+    def fix(match):
+        prefix, quote_char, href = match.group(1), match.group(2), match.group(3)
+        target = href.strip()
+        if '?' in target or '#' in target:
+            return match.group(0)
+        if target == base or target.startswith(base + '/'):
+            fixed = base + page_path(target[len(base):] or '/')
+        elif target.startswith('/') and not target.startswith('//'):
+            fixed = page_path(target)
+        else:
+            return match.group(0)
+        return f'{prefix}{quote_char}{fixed}{quote_char}'
+
+    return _INTERNAL_LINK_RE.sub(fix, html)
 
 
 def meta_description(text: str, limit: int = 160) -> str:

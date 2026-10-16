@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from './SiteLink'
 import { fetchSocialLinks } from '../api/endpoints'
 import type { SocialLink } from '../api/types'
 import './Footer.css'

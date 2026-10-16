@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../components/SiteLink'
 import { useSEO } from '../hooks/useSEO'
 
 export default function NotFoundPage() {

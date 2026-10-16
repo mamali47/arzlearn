@@ -24,18 +24,45 @@ export function encodePath(path: string): string {
     .join('/')
 }
 
+/**
+ * شکل نهایی مسیر یک صفحه: همیشه با اسلش انتهایی ('/article/x/').
+ *
+ * صفحات ایستا به‌شکل پوشه ساخته می‌شوند (article/x/index.html) و وب‌سرور آدرس
+ * بدون اسلش را به نسخه‌ی با اسلش ریدایرکت می‌کند. پس آدرس واقعی هر صفحه همان
+ * نسخه‌ی با اسلش است و canonical / لینک‌ها / sitemap باید همان را اعلام کنند؛
+ * وگرنه گوگل canonical دیگری انتخاب می‌کند. این تابع باید با page_path در
+ * بک‌اند (arzlearn/seo.py) یکسان رفتار کند.
+ */
+export function pagePath(path: string): string {
+  if (!path) return '/'
+  const withSlash = path.startsWith('/') ? path : `/${path}`
+  const [beforeHash, ...hashRest] = withSlash.split('#')
+  const [base, ...queryRest] = beforeHash.split('?')
+  const last = base.split('/').pop() ?? ''
+  const fixed = base !== '/' && !base.endsWith('/') && !last.includes('.') ? `${base}/` : base
+  return (
+    fixed +
+    (queryRest.length ? `?${queryRest.join('?')}` : '') +
+    (hashRest.length ? `#${hashRest.join('#')}` : '')
+  )
+}
+
+/** آدرس کامل یک فایل/آدرس (مثلاً تصویر)؛ اسلش انتهایی اضافه نمی‌کند. */
 export function absoluteUrl(pathOrUrl: string): string {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl
   return `${SITE_URL}${encodePath(pathOrUrl)}`
 }
 
-/** آدرس canonical: بدون query، بدون hash، بدون اسلش اضافه‌ی انتهایی. */
+/** آدرس کامل و canonical یک صفحه‌ی داخلی (با اسلش انتهایی). */
+export function pageUrl(path: string): string {
+  return `${SITE_URL}${encodePath(pagePath(path))}`
+}
+
+/** آدرس canonical: بدون query، بدون hash و با اسلش انتهایی. */
 export function canonicalOf(href: string): string {
   try {
     const parsed = new URL(href)
-    let path = parsed.pathname || '/'
-    if (path.length > 1 && path.endsWith('/')) path = path.replace(/\/+$/, '')
-    return `${SITE_URL}${encodePath(path)}`
+    return pageUrl(parsed.pathname || '/')
   } catch {
     return SITE_URL
   }
@@ -88,7 +115,7 @@ export function buildBreadcrumbSchema(items: { label: string; path: string }[]) 
       '@type': 'ListItem',
       position: index + 1,
       name: item.label,
-      item: absoluteUrl(item.path),
+      item: pageUrl(item.path),
     })),
   }
 }
@@ -102,7 +129,7 @@ export function buildItemListSchema(articles: ArticleListItem[], name: string) {
     itemListElement: articles.map((article, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: absoluteUrl(`/article/${article.slug}`),
+      url: pageUrl(`/article/${article.slug}`),
       name: article.title,
     })),
   }
@@ -122,12 +149,12 @@ export function buildArticleSchema(article: ArticleDetail) {
     author: {
       '@type': 'Organization',
       name: article.author_username || SITE_NAME,
-      url: `${SITE_URL}/about`,
+      url: pageUrl('/about'),
     },
     publisher: { '@id': `${SITE_URL}/#organization` },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': absoluteUrl(`/article/${article.slug}`),
+      '@id': pageUrl(`/article/${article.slug}`),
     },
   }
 }

@@ -14,6 +14,7 @@
     python manage.py generate_static_pages              # همه‌ی صفحات
     python manage.py generate_static_pages --only=home  # فقط صفحه اصلی
     python manage.py generate_static_pages --slug=...   # فقط یک مقاله
+    python manage.py generate_static_pages --cleanup    # فقط پاک‌کردن صفحات قدیمی
 
 بعد از هر بار `npm run build` این دستور را دوباره اجرا کن.
 """
@@ -32,6 +33,7 @@ from arzlearn.seo import (
     item_list_schema,
     json_ld,
     meta_description,
+    normalize_internal_links,
     organization_schema,
     site_url,
     website_schema,
@@ -165,6 +167,11 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--slug', help='فقط یک مقاله‌ی مشخص را دوباره بساز.')
         parser.add_argument(
+            '--cleanup',
+            action='store_true',
+            help='فقط پوشه‌های قدیمی مقاله/دسته‌بندی (که دیگر وجود ندارند) را پاک کن.',
+        )
+        parser.add_argument(
             '--only',
             help='فقط یک بخش را بساز: home | articles | categories | prices | static',
         )
@@ -184,6 +191,11 @@ class Command(BaseCommand):
         slug = options.get('slug')
         made = 0
 
+        if options.get('cleanup'):
+            removed = self.cleanup_stale_articles() + self.cleanup_stale_categories()
+            self.stdout.write(self.style.SUCCESS(f'{removed} صفحه‌ی قدیمی حذف شد.'))
+            return
+
         if slug:
             made += self.build_articles(slug=slug)
             self.stdout.write(self.style.SUCCESS(f'{made} صفحه ساخته شد.'))
@@ -196,6 +208,7 @@ class Command(BaseCommand):
             self.cleanup_stale_articles()
         if only in (None, 'categories'):
             made += self.build_categories()
+            self.cleanup_stale_categories()
         if only in (None, 'prices'):
             made += self.build_prices()
         if only in (None, 'static'):
@@ -296,7 +309,7 @@ class Command(BaseCommand):
                 'author': {
                     '@type': 'Organization',
                     'name': (article.author.get_public_name() if article.author else None) or 'ارزلرن',
-                    'url': f'{self.site_url}/about',
+                    'url': absolute_url('/about'),
                 },
                 'publisher': {'@id': f'{self.site_url}/#organization'},
                 'mainEntityOfPage': {'@type': 'WebPage', '@id': absolute_url(route)},
@@ -338,11 +351,13 @@ class Command(BaseCommand):
                 'og_image': f'{self.site_url}{article.image.url}' if article.image else self.default_og,
                 'json_ld_blocks': blocks,
                 'article': article,
+                'body_html': normalize_internal_links(article.body or ''),
                 'faqs': faqs,
                 'related': related,
             })
             count += 1
         return count
+
     def cleanup_stale_articles(self):
         """
         پوشه‌های /article/<slug> که دیگه به هیچ مقاله‌ی published فعلی
@@ -368,6 +383,28 @@ class Command(BaseCommand):
                 shutil.rmtree(folder)
                 removed += 1
                 self.stdout.write(self.style.WARNING(f'حذف صفحه‌ی قدیمی: /article/{name}'))
+        return removed
+
+    def cleanup_stale_categories(self):
+        """
+        مثل cleanup_stale_articles ولی برای /category/<slug>؛ دسته‌ای که
+        غیرفعال یا حذف شده یا اسلاگش عوض شده نباید با کد 200 روی دیسک بماند.
+        """
+        categories_dir = os.path.join(self.dist_path, 'category')
+        if not os.path.isdir(categories_dir):
+            return 0
+
+        valid_slugs = set(
+            Category.objects.filter(is_active=True).values_list('slug', flat=True)
+        )
+
+        removed = 0
+        for name in os.listdir(categories_dir):
+            folder = os.path.join(categories_dir, name)
+            if os.path.isdir(folder) and name not in valid_slugs:
+                shutil.rmtree(folder)
+                removed += 1
+                self.stdout.write(self.style.WARNING(f'حذف صفحه‌ی قدیمی: /category/{name}'))
         return removed
 
     # ---------------------------------------------------------- دسته‌بندی‌ها

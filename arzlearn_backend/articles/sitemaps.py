@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 from django.contrib.sitemaps import Sitemap
 from django.utils import timezone
 
-from arzlearn.seo import encode_path, site_url
+from arzlearn.seo import encode_path, page_path, site_url
 
 from .models import Article, Category, Tag
 
@@ -31,7 +31,8 @@ class BaseSitemap(Sitemap):
         return urlsplit(site_url()).netloc
 
     def _encoded(self, path):
-        return encode_path(path)
+        # آدرس نهایی صفحه (با اسلش انتهایی) تا با canonical یکی باشد و ریدایرکت نخورد.
+        return encode_path(page_path(path))
 
 
 class ArticleSitemap(BaseSitemap):

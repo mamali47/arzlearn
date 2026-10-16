@@ -18,7 +18,7 @@
         {% endif %}
         <nav aria-label="سایر قیمت‌ها">
           <h2>قیمت سایر دارایی‌ها</h2>
-          <ul>{% for item in other_assets %}<li><a href="/price/{{ item.slug }}">قیمت {{ item.name }}</a></li>{% endfor %}</ul>
+          <ul>{% for item in other_assets %}<li><a href="/price/{{ item.slug }}/">قیمت {{ item.name }}</a></li>{% endfor %}</ul>
         </nav>
       </div>
 {% endblock %}

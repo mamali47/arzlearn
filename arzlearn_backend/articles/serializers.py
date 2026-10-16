@@ -1,6 +1,8 @@
 from rest_framework import serializers
 from django.conf import settings
 
+from arzlearn.seo import normalize_internal_links
+
 from .models import Article, ArticleFAQ, Category, Tag
 
 
@@ -84,6 +86,12 @@ class ArticleDetailSerializer(ArticleListSerializer):
         fields = ArticleListSerializer.Meta.fields + (
             'body', 'secondary_tags', 'author_username', 'views_count', 'related_articles', 'faqs',
         )
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        # لینک‌های داخلیِ متن مقاله هم باید به آدرس نهایی (با اسلش) اشاره کنند.
+        data['body'] = normalize_internal_links(data.get('body') or '')
+        return data
 
     def get_author_username(self, obj):
         """

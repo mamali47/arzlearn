@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { SITE_NAME, SITE_URL, absoluteUrl, canonicalOf, clampDescription } from '../utils/seo'
+import { SITE_NAME, SITE_URL, absoluteUrl, canonicalOf, clampDescription, pageUrl } from '../utils/seo'
 
 interface SEOOptions {
   title?: string
@@ -87,9 +87,9 @@ export function useSEO({
 
     const finalTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE
     const finalDescription = clampDescription(description || DEFAULT_DESCRIPTION)
-    // canonical همیشه بدون query string و بدون hash؛ وگرنه /search?q=x و
+    // canonical همیشه بدون query string و بدون hash و با اسلش انتهایی؛ وگرنه /search?q=x و
     // /search?q=y دو صفحه‌ی جدا حساب می‌شوند و محتوای تکراری می‌سازند.
-    const canonical = url ? absoluteUrl(url) : canonicalOf(window.location.href)
+    const canonical = url ? pageUrl(url) : canonicalOf(window.location.href)
     const finalImage = image ? absoluteUrl(image) : DEFAULT_IMAGE
 
     document.title = finalTitle

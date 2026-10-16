@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import Link from '../components/SiteLink'
 import { fetchCategoryArticles } from '../api/endpoints'
 import Breadcrumb from '../components/Breadcrumb'
 import { useSEO } from '../hooks/useSEO'

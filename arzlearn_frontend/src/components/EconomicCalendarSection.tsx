@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from './SiteLink'
 import { fetchTodayEconomicEvents } from '../api/endpoints'
 import EconomicEventRow from './EconomicEventRow'
 import type { EconomicEvent } from '../api/types'

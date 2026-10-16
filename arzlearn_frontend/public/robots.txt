@@ -1,17 +1,11 @@
 User-agent: *
 Allow: /
 
-# صفحاتی که محتوای یکتا ندارند؛ بودجه خزش صرف مقالات شود
-Disallow: /search
-Disallow: /login
-Disallow: /register
-Disallow: /forgot-password
-Disallow: /reset-password
-Disallow: /verify-email
-Disallow: /check-email
-# نکته: /api/ عمداً بسته نیست. صفحات با جاوااسکریپت از همین API محتوا
-# می‌گیرند؛ اگر گوگل‌بات اجازه‌ی خواندنش را نداشته باشد، صفحه را خالی/«یافت
-# نشد» رندر می‌کند و همه‌ی مقالات شبیه هم دیده می‌شوند.
+# فقط آدرس‌های جستجو با query بسته‌اند (بی‌نهایت URL بی‌ارزش).
+# عمداً /login و /register و ... اینجا Disallow نشده‌اند: این صفحات meta noindex
+# دارند و اگر خزنده اجازه‌ی خواندنشان را نداشته باشد، noindex را نمی‌بیند و
+# ممکن است آدرس را «Indexed, though blocked by robots.txt» ایندکس کند.
+# /api/ هم عمداً باز است: رندر جاوااسکریپتیِ گوگل برای نمایش محتوا به آن نیاز دارد.
 Disallow: /*?q=
 
 # ربات‌های هوش مصنوعی که ترافیک سنگین می‌سازند

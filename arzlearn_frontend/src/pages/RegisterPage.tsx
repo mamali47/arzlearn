@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import Link from '../components/SiteLink'
 import { useAuth } from '../context/AuthContext'
 import { parseApiErrors } from '../utils/apiError'
 import PasswordInput from '../components/PasswordInput'

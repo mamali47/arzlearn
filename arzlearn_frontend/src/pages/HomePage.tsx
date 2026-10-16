@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../components/SiteLink'
 import { fetchExchanges, fetchLatestAnalysis, fetchLatestNews } from '../api/endpoints'
 import NewsCarousel from '../components/NewsCarousel'
 import AnalysisCard from '../components/AnalysisCard'

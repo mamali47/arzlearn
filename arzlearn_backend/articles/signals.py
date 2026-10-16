@@ -1,7 +1,7 @@
 import logging
 
 from django.core.management import call_command
-from django.db.models.signals import post_save
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 
 from .models import Article
@@ -33,28 +33,41 @@ def regenerate_static_page(sender, instance, **kwargs):
     مخصوص همان مقاله دوباره ساخته می‌شود تا همیشه با آخرین تغییرات
     (عنوان، خلاصه، متن، تصویر و ...) هماهنگ بماند.
 
-    اگر مقاله دیگر «منتشر شده» نیست (مثلاً به پیش‌نویس برگردانده شده)، این
-    تابع کاری نمی‌کند؛ صفحه‌ی قدیمی همچنان روی دیسک می‌ماند ولی چون از
-    sitemap.xml و لینک‌های سایت حذف می‌شود، عملاً کسی به آن نمی‌رسد. اگر
-    می‌خواهی همان لحظه هم حذف شود، بعداً می‌توانیم این را اضافه کنیم.
+    اگر مقاله دیگر «منتشر شده» نیست (مثلاً به پیش‌نویس برگردانده شده)، فایل
+    ایستای آن همان لحظه حذف می‌شود تا آدرس قدیمی با کد 200 در دسترس نماند.
 
     خطاها فقط لاگ می‌شوند و باعث خطا در ذخیره‌ی مقاله در ادمین نمی‌شوند؛
     چون این کار جانبی (side effect) است، نباید ذخیره‌ی اصلی مقاله را خراب کند.
     """
     if instance.status != 'published':
+        # مقاله‌ای که به پیش‌نویس برگشته نباید با کد 200 روی دیسک بماند؛
+        # وگرنه گوگل همچنان آن را می‌بیند و ایندکس می‌کند.
+        _run('generate_static_pages', cleanup=True)
         return
 
-    try:
-        call_command('generate_static_pages', slug=instance.slug)
-    except Exception:
-        logger.exception('ساخت صفحه‌ی از پیش‌رندرشده برای مقاله «%s» با خطا مواجه شد.', instance.slug)
-        
+    _run('generate_static_pages', slug=instance.slug)
+
+    # اگر اسلاگ عوض شده باشد، پوشه‌ی اسلاگ قبلی را هم باید حذف کرد؛ وگرنه
+    # آدرس قدیمی با محتوای تکراری برای همیشه با کد 200 جواب می‌دهد.
+    _run('generate_static_pages', cleanup=True)
+
     # صفحه‌ی اصلی و صفحات دسته‌بندی هم فهرست مقالات را در HTML خودشان دارند؛
     # اگر فقط صفحه‌ی خود مقاله ساخته شود، خزنده روی صفحه‌ی اصلی همچنان
     # فهرست قدیمی را می‌بیند و مقاله‌ی تازه دیرتر کشف می‌شود.
     # هر کدام یک صفحه است و رندرشان چند دهم ثانیه طول می‌کشد.
+    _run('generate_static_pages', only='home')
+    _run('generate_static_pages', only='categories')
+
+
+def _run(command, **kwargs):
+    """خطاها فقط لاگ می‌شوند تا ذخیره‌ی مقاله در ادمین خراب نشود."""
     try:
-        call_command('generate_static_pages', only='home')
-        call_command('generate_static_pages', only='categories')
+        call_command(command, **kwargs)
     except Exception:
-        logger.exception('بازسازی صفحه‌ی اصلی و دسته‌بندی‌ها با خطا مواجه شد.')
+        logger.exception('اجرای %s با آرگومان‌های %s با خطا مواجه شد.', command, kwargs)
+
+
+@receiver(post_delete, sender=Article)
+def remove_static_page(sender, instance, **kwargs):
+    """مقاله‌ی حذف‌شده نباید فایل ایستای قدیمی‌اش با کد 200 روی دیسک بماند."""
+    _run('generate_static_pages', cleanup=True)

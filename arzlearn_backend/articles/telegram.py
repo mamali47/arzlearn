@@ -62,7 +62,7 @@ def post_article_to_telegram(article):
         )
         return False
 
-    article_url = f'{settings.FRONTEND_BASE_URL.rstrip("/")}/article/{article.slug}'
+    article_url = f'{settings.FRONTEND_BASE_URL.rstrip("/")}/article/{article.slug}/'
     caption = _build_caption(article)
     reply_markup = _build_reply_markup(article_url)
     proxies = _get_proxies()

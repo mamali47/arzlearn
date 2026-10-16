@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from './SiteLink'
 import { usePrices } from '../hooks/usePrices'
 import { formatNumber } from '../utils/apiError'
 import type { Price, PriceSymbol } from '../api/types'

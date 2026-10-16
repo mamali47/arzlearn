@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from './SiteLink'
 import type { ArticleListItem } from '../api/types'
 import { formatDatePersian } from '../utils/apiError'
 import './AnalysisCard.css'

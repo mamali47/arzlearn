@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from './SiteLink'
 import { deleteComment, fetchComments, postComment, updateComment } from '../api/endpoints'
 import { useAuth } from '../context/AuthContext'
 import type { CommentItem } from '../api/types'

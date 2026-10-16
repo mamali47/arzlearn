@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from './SiteLink'
 
 export interface BreadcrumbItem {
   label: string

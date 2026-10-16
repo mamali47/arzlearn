@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import Link from '../components/SiteLink'
 import { confirmPasswordReset } from '../api/endpoints'
 import { parseApiErrors } from '../utils/apiError'
 import PasswordInput from '../components/PasswordInput'

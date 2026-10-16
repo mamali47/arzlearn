@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../components/SiteLink'
 import { requestPasswordReset } from '../api/endpoints'
 import { parseApiErrors } from '../utils/apiError'
 import './AuthPages.css'

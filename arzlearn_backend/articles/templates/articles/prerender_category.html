@@ -7,13 +7,13 @@
         <p>{{ page_description }}</p>
         {% if children %}
         <nav aria-label="زیردسته‌ها">
-          {% for child in children %}<a href="/category/{{ child.slug }}">{{ child.name }}</a>{% endfor %}
+          {% for child in children %}<a href="/category/{{ child.slug }}/">{{ child.name }}</a>{% endfor %}
         </nav>
         {% endif %}
         <ul>
           {% for article in articles %}
           <li>
-            <a href="/article/{{ article.slug }}">{{ article.title }}</a>
+            <a href="/article/{{ article.slug }}/">{{ article.title }}</a>
             <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:'Y/m/d' }}</time>
             <p>{{ article.summary }}</p>
           </li>

@@ -14,14 +14,14 @@
       <div class="pre">
         <nav aria-label="مسیر صفحه">
           <a href="/">ارزلرن</a> ›
-          <a href="/category/{{ article.category.slug }}">{{ article.category.name }}</a>
+          <a href="/category/{{ article.category.slug }}/">{{ article.category.name }}</a>
         </nav>
         <article>
           <h1>{{ article.title }}</h1>
           <p><time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:'Y/m/d' }}</time></p>
           {% if article.image %}<img src="{{ site_url }}{{ article.image.url }}" alt="{{ article.title }}" width="1200" height="675" />{% endif %}
           <p>{{ article.summary }}</p>
-          {{ article.body|safe }}
+          {{ body_html|safe }}
         </article>
         {% if faqs %}
         <section>
@@ -35,7 +35,7 @@
         <section>
           <h2>مطالب مشابه</h2>
           <ul>
-            {% for item in related %}<li><a href="/article/{{ item.slug }}">{{ item.title }}</a></li>{% endfor %}
+            {% for item in related %}<li><a href="/article/{{ item.slug }}/">{{ item.title }}</a></li>{% endfor %}
           </ul>
         </section>
         {% endif %}
