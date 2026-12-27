@@ -3,6 +3,7 @@ import time
 
 from django.core.management.base import BaseCommand
 
+from prices.market import update_market
 from prices.services import update_all_prices
 
 
@@ -35,6 +36,7 @@ class Command(BaseCommand):
 
         while True:
             try:
+                update_market()
                 if update_all_prices():
                     self.stdout.write(self.style.SUCCESS('قیمت‌ها با موفقیت بروزرسانی شدند.'))
                 else:

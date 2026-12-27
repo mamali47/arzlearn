@@ -17,6 +17,9 @@ const SearchPage = lazy(() => import('./pages/SearchPage'))
 const EconomicCalendarPage = lazy(() => import('./pages/EconomicCalendarPage'))
 const PricePage = lazy(() => import('./pages/PricePage'))
 const PricesPage = lazy(() => import('./pages/PricesPage'))
+const MarketPage = lazy(() => import('./pages/MarketPage'))
+const ComparePage = lazy(() => import('./pages/ComparePage'))
+const WatchlistPage = lazy(() => import('./pages/WatchlistPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
@@ -40,6 +43,9 @@ export default function App() {
           <Route path="/verify-email" element={<VerifyEmailPage />} />
           <Route path="/check-email" element={<CheckEmailPage />} />
           <Route path="/economic-calendar" element={<EconomicCalendarPage />} />
+          <Route path="/market" element={<MarketPage />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/watchlist" element={<WatchlistPage />} />
           <Route path="/prices" element={<PricesPage />} />
           <Route path="/price/:slug" element={<PricePage />} />
           <Route path="/about" element={<AboutPage />} />

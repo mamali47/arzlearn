@@ -4,6 +4,7 @@ import { fetchPrice } from '../api/endpoints'
 import type { Price } from '../api/types'
 import { useSEO } from '../hooks/useSEO'
 import { usd } from '../utils/money'
+import WatchButton from '../components/WatchButton'
 import Breadcrumb from '../components/Breadcrumb'
 import './PricePage.css'
 
@@ -61,6 +62,7 @@ export default function PricePage() {
         </div>
         <p>ارزش بازار: <span dir="ltr">{usd(price.market_cap)}</span></p>
         <p>حجم معاملات ۲۴ ساعته: <span dir="ltr">{usd(price.volume_24h)}</span></p>
+        <WatchButton slug={price.slug} />
         <Chart points={price.sparkline ?? []} />
         {price.description && <p>{price.description}</p>}
       </div>

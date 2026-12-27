@@ -1,6 +1,9 @@
+from django.shortcuts import get_object_or_404
 from rest_framework import generics, permissions
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from .models import Price
+from .models import MarketSnapshot, Price, WatchlistItem
 from .serializers import PriceDetailSerializer, PriceSerializer
 
 
@@ -23,3 +26,37 @@ class PriceDetailAPIView(generics.RetrieveAPIView):
     serializer_class = PriceDetailSerializer
     permission_classes = [permissions.AllowAny]
     lookup_field = 'slug'
+
+
+class MarketAPIView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        snap = MarketSnapshot.objects.filter(pk=1).first() or MarketSnapshot()
+        return Response({
+            'stats': snap.stats,
+            'fear_greed': snap.fear_greed if snap.show_fear_greed else {},
+            'trending': snap.trending if snap.show_trending else [],
+        })
+
+
+class WatchlistAPIView(APIView):
+    """GET لیست، POST افزودن، DELETE حذف. خروجی همیشه لیست slugهاست."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def _list(self, request):
+        items = WatchlistItem.objects.filter(user=request.user, price__is_active=True)
+        return Response(list(items.values_list('price__slug', flat=True)))
+
+    def get(self, request):
+        return self._list(request)
+
+    def post(self, request):
+        price = get_object_or_404(Price, slug=request.data.get('slug'), is_active=True)
+        WatchlistItem.objects.get_or_create(user=request.user, price=price)
+        return self._list(request)
+
+    def delete(self, request):
+        WatchlistItem.objects.filter(user=request.user, price__slug=request.query_params.get('slug')).delete()
+        return self._list(request)

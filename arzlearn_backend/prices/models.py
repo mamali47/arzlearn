@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -32,3 +33,27 @@ class Price(models.Model):
     @property
     def is_positive_change(self):
         return self.change_percent >= 0
+
+
+class MarketSnapshot(models.Model):
+    """آمار کلی بازار؛ فقط یک ردیف دارد."""
+
+    stats = models.JSONField('آمار کلی', default=dict, blank=True)
+    trending = models.JSONField('ترندها', default=list, blank=True)
+    fear_greed = models.JSONField('ترس و طمع', default=dict, blank=True)
+    show_fear_greed = models.BooleanField('نمایش ترس و طمع', default=True)
+    show_trending = models.BooleanField('نمایش ترندها', default=True)
+    updated_at = models.DateTimeField('آخرین بروزرسانی', null=True, blank=True)
+
+    class Meta:
+        verbose_name = verbose_name_plural = 'داشبورد بازار'
+
+
+class WatchlistItem(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, verbose_name='کاربر')
+    price = models.ForeignKey(Price, on_delete=models.CASCADE, verbose_name='ارز')
+
+    class Meta:
+        unique_together = ('user', 'price')
+        verbose_name = 'واچ‌لیست'
+        verbose_name_plural = 'واچ‌لیست‌ها'
