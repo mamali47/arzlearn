@@ -47,16 +47,7 @@ PRISTINE_INDEX = '.vite-index.html'
 
 GA_ID = os.environ.get('GA_MEASUREMENT_ID', 'G-K5677NHH50')
 
-PRICE_ROUTES = [
-    ('bitcoin', 'BTC', 'بیت‌کوین'),
-    ('ethereum', 'ETH', 'اتریوم'),
-    ('solana', 'SOL', 'سولانا'),
-    ('bnb', 'BNB', 'بایننس کوین'),
-    ('hype', 'HYPE', 'هایپرلیکوئید'),
-    ('xaut', 'XAUT', 'طلا (تتر گلد)'),
-    ('dollar', 'USD', 'دلار'),
-    ('gold', 'GOLD18', 'طلای ۱۸ عیار'),
-]
+
 
 # صفحاتی که محتوای کاربردیِ قابل ایندکس ندارند. برای اینها هم HTML می‌سازیم
 # (تا تایتل و متای درست داشته باشند و سوشیال پریویوشان خراب نباشد) ولی با
@@ -238,12 +229,7 @@ class Command(BaseCommand):
         news = list(self._category_articles('اخبار')[:9])
         analysis = list(self._category_articles('تحلیل')[:6])
 
-        symbol_to_slug = {symbol: slug for slug, symbol, _ in PRICE_ROUTES}
-        prices = []
-        for price in Price.objects.all():
-            if price.symbol in symbol_to_slug:
-                price.slug = symbol_to_slug[price.symbol]
-                prices.append(price)
+        prices = list(Price.objects.filter(is_active=True, is_featured=True).order_by('home_order'))
 
         description = (
             'ارزلرن مرجع اخبار، تحلیل و قیمت لحظه‌ای بیت‌کوین، اتریوم، سولانا، '
@@ -258,7 +244,7 @@ class Command(BaseCommand):
             blocks.append(json_ld(item_list_schema(news, 'آخرین اخبار ارزهای دیجیتال')))
 
         self.render('articles/prerender_home.html', '/', {
-            'page_title': 'ارزلرن | اخبار، تحلیل و قیمت لحظه‌ای ارزهای دیجیتال، دلار و طلا',
+            'page_title': 'ارزلرن | اخبار، تحلیل و قیمت لحظه‌ای ارزهای دیجیتال',
             'page_description': description,
             'json_ld_blocks': blocks,
             'news': news,
@@ -445,31 +431,31 @@ class Command(BaseCommand):
     def build_prices(self):
         from prices.models import Price
 
-        prices = {p.symbol: p for p in Price.objects.all()}
+        prices = Price.objects.filter(is_active=True)
         count = 0
-        for slug, symbol, name in PRICE_ROUTES:
+        for price in prices:
+            slug, name = price.slug, price.name_fa
             route = f'/price/{slug}'
-            price = prices.get(symbol)
             title = f'قیمت {name} امروز'
-            unit = 'دلار' if price and price.currency == 'USD' else 'ریال'
+            unit = 'دلار'
 
             faqs = [
                 {
                     'question': f'قیمت {name} امروز چقدر است؟',
                     'answer': (
-                        f'قیمت لحظه‌ای {name} در ارزلرن به‌صورت خودکار و هر دقیقه '
+                        f'قیمت لحظه‌ای {name} در ارزلرن به‌صورت خودکار و هر چند دقیقه '
                         f'بروزرسانی می‌شود و بر حسب {unit} نمایش داده می‌شود.'
                     ),
                 },
                 {
                     'question': f'قیمت {name} هر چند وقت یک‌بار بروزرسانی می‌شود؟',
-                    'answer': f'قیمت {name} در ارزلرن هر دقیقه به‌صورت خودکار بروزرسانی می‌شود.',
+                    'answer': f'قیمت {name} در ارزلرن هر چند دقیقه به‌صورت خودکار بروزرسانی می‌شود.',
                 },
             ]
 
             self.render('articles/prerender_price.html', route, {
                 'page_title': f'{title} | ارزلرن',
-                'page_description': f'قیمت لحظه‌ای {name} بر حسب {unit}؛ بروزرسانی خودکار هر دقیقه در ارزلرن.',
+                'page_description': f'قیمت لحظه‌ای {name} بر حسب {unit}؛ بروزرسانی خودکار هر چند دقیقه در ارزلرن.',
                 'json_ld_blocks': [
                     json_ld(breadcrumb_schema([('ارزلرن', '/'), (title, route)])),
                     json_ld({
@@ -489,7 +475,7 @@ class Command(BaseCommand):
                 'price': price,
                 'faqs': faqs,
                 'other_assets': [
-                    {'slug': s, 'name': n} for s, _, n in PRICE_ROUTES if s != slug
+                    {'slug': s, 'name': n} for s, n in prices.exclude(slug=slug).values_list('slug', 'name_fa')[:8]
                 ],
             })
             count += 1
@@ -503,7 +489,7 @@ class Command(BaseCommand):
             'page_title': 'درباره ارزلرن | مجله تخصصی بازارهای مالی',
             'page_description': (
                 'ارزلرن یک مجله تخصصی بازارهای مالی است: جدیدترین اخبار ارزهای دیجیتال، '
-                'آموزش‌های کاربردی، تحلیل بازار، بررسی صرافی‌ها و بروکرها و قیمت لحظه‌ای ارز، دلار و طلا.'
+                'آموزش‌های کاربردی، تحلیل بازار، بررسی صرافی‌ها و بروکرها و قیمت لحظه‌ای ارزهای دیجیتال.'
             ),
             'heading': 'درباره ارزلرن',
             'json_ld_blocks': [
@@ -517,7 +503,7 @@ class Command(BaseCommand):
             'page_title': 'تقویم اقتصادی هفتگی | ارزلرن',
             'page_description': (
                 'تقویم اقتصادی هفتگی؛ مهم‌ترین داده‌های اقتصادی آمریکا و جهان با تاریخ، '
-                'ساعت و میزان اهمیت، برای پیش‌بینی حرکت بازار ارز دیجیتال، دلار و طلا.'
+                'ساعت و میزان اهمیت، برای پیش‌بینی حرکت بازار ارز دیجیتال.'
             ),
             'heading': 'تقویم اقتصادی هفتگی',
             'json_ld_blocks': [

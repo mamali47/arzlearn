@@ -9,14 +9,14 @@
           <a href="/about/">درباره ما</a>
         </nav>
 
-        <h1>ارزلرن؛ اخبار، تحلیل و قیمت لحظه‌ای ارزهای دیجیتال، دلار و طلا</h1>
+        <h1>ارزلرن؛ اخبار، تحلیل و قیمت لحظه‌ای ارزهای دیجیتال</h1>
         <p>{{ page_description }}</p>
 
         {% if prices %}
         <section>
           <h2>قیمت لحظه‌ای</h2>
           <ul>
-            {% for price in prices %}<li><a href="/price/{{ price.slug }}/">قیمت {{ price.name_fa }}</a>: {{ price.price_value }} {{ price.get_currency_display }}</li>{% endfor %}
+            {% for price in prices %}<li><a href="/price/{{ price.slug }}/">قیمت {{ price.name_fa }}</a>: {{ price.price_value }} دلار</li>{% endfor %}
           </ul>
         </section>
         {% endif %}

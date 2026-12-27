@@ -17,7 +17,7 @@ from .models import Article
 class ArticleFeed(Feed):
     feed_type = Rss201rev2Feed
     title = 'ارزلرن | اخبار و تحلیل بازارهای مالی'
-    description = 'جدیدترین اخبار، تحلیل‌ها و آموزش‌های ارز دیجیتال، دلار و طلا در ارزلرن.'
+    description = 'جدیدترین اخبار، تحلیل‌ها و آموزش‌های ارز دیجیتال در ارزلرن.'
     language = 'fa-ir'
 
     def link(self):

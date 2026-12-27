@@ -159,7 +159,7 @@ def organization_schema() -> dict:
         'alternateName': 'Arzlearn',
         'url': f'{base}/',
         'logo': {'@type': 'ImageObject', 'url': f'{base}/logo.png'},
-        'description': 'مجله تخصصی بازارهای مالی: اخبار، تحلیل و قیمت لحظه‌ای ارز دیجیتال، دلار و طلا.',
+        'description': 'مجله تخصصی بازارهای مالی: اخبار، تحلیل و قیمت لحظه‌ای ارز دیجیتال.',
     }
 
 

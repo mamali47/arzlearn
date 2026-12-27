@@ -175,3 +175,17 @@
     flex: 1 1 100%;
   }
 }
+
+.price-widget__all {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.prices-search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: var(--color-text);
+}

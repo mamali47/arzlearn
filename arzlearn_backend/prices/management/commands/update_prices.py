@@ -19,12 +19,12 @@ class Command(BaseCommand):
     به تمام کلاینت‌های متصل در آدرس ws/prices/ پخش می‌شود.
     """
 
-    help = 'بروزرسانی مداوم قیمت لحظه‌ای بیت‌کوین، اتریوم، سولانا، دلار و طلای ۱۸ عیار'
+    help = 'بروزرسانی مداوم قیمت لحظه‌ای رمزارزها'
 
     def add_arguments(self, parser):
         parser.add_argument(
-            '--interval', type=float, default=60.0,
-            help='فاصله زمانی بروزرسانی بر حسب ثانیه (پیش‌فرض: ۶۰ ثانیه)',
+            '--interval', type=float, default=300.0,
+            help='فاصله زمانی بروزرسانی بر حسب ثانیه (پیش‌فرض: ۳۰۰ ثانیه)',
         )
 
     def handle(self, *args, **options):

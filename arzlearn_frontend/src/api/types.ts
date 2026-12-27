@@ -61,17 +61,22 @@ export interface Paginated<T> {
   results: T[]
 }
 
-export type PriceSymbol = 'BTC' | 'ETH' | 'SOL' | 'BNB' | 'HYPE' | 'XAUT' | 'USD' | 'GOLD18'
-export type PriceCurrency = 'USD' | 'IRR'
-
 export interface Price {
-  symbol: PriceSymbol
+  slug: string
+  symbol: string
   name_fa: string
+  image_url: string
   price_value: string
-  currency: PriceCurrency
   change_percent: string
   is_positive_change: boolean
+  market_cap: string | null
+  volume_24h: string | null
+  rank: number | null
+  is_featured: boolean
+  home_order: number
   updated_at: string
+  description?: string
+  sparkline?: number[]
 }
 
 export interface SocialLink {

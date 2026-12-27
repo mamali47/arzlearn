@@ -134,6 +134,11 @@ export async function deleteComment(id: number): Promise<void> {
 }
 
 // ---------------- prices ----------------
+export async function fetchPrice(slug: string): Promise<Price> {
+  const { data } = await apiClient.get<Price>(`/prices/${slug}/`)
+  return data
+}
+
 export async function fetchPrices(): Promise<Price[]> {
   const { data } = await apiClient.get<Price[]>('/prices/')
   return data

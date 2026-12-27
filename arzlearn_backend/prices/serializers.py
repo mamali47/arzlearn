@@ -9,6 +9,12 @@ class PriceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Price
         fields = (
-            'symbol', 'name_fa', 'price_value', 'currency',
-            'change_percent', 'is_positive_change', 'updated_at',
+            'slug', 'symbol', 'name_fa', 'image_url', 'price_value', 'change_percent',
+            'is_positive_change', 'market_cap', 'volume_24h', 'rank',
+            'is_featured', 'home_order', 'updated_at',
         )
+
+
+class PriceDetailSerializer(PriceSerializer):
+    class Meta(PriceSerializer.Meta):
+        fields = PriceSerializer.Meta.fields + ('description', 'sparkline')

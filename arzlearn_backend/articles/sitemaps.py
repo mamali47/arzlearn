@@ -126,7 +126,8 @@ class PriceSitemap(BaseSitemap):
     priority = 0.8
 
     def items(self):
-        return ['bitcoin', 'ethereum', 'solana', 'bnb', 'hype', 'xaut', 'dollar', 'gold']
+        from prices.models import Price
+        return list(Price.objects.filter(is_active=True).values_list('slug', flat=True))
 
     def location(self, slug):
         return self._encoded(f'/price/{slug}')

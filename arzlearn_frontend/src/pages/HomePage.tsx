@@ -21,7 +21,7 @@ export default function HomePage() {
   useSEO({
     url: '/',
     description:
-      'مرجع اخبار، تحلیل و قیمت لحظه‌ای بیت‌کوین، اتریوم، سولانا، دلار و طلا؛ همراه با معرفی صرافی‌ها، تقویم اقتصادی و آموزش‌های کاربردی بازار.',
+      'مرجع اخبار، تحلیل و قیمت لحظه‌ای بیت‌کوین، اتریوم، سولانا؛ همراه با معرفی صرافی‌ها، تقویم اقتصادی و آموزش‌های کاربردی بازار.',
     structuredData: [
       buildOrganizationSchema(),
       buildWebsiteSchema(),
@@ -57,7 +57,7 @@ export default function HomePage() {
         بود؛ یعنی گوگل هیچ سیگنال روشنی از موضوع صفحه‌ی اصلی نمی‌گرفت.
       */}
       <h1 className="home-page__lead">
-        ارزلرن؛ اخبار، تحلیل و قیمت لحظه‌ای ارزهای دیجیتال، دلار و طلا
+        ارزلرن؛ اخبار، تحلیل و قیمت لحظه‌ای ارزهای دیجیتال
       </h1>
 
       <NewsCarousel items={news} viewAllHref={newsCategorySlug ? `/category/${newsCategorySlug}` : undefined} />

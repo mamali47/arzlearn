@@ -43,4 +43,4 @@ class PriceConsumer(AsyncWebsocketConsumer):
         from .models import Price
         from .serializers import PriceSerializer
 
-        return PriceSerializer(Price.objects.all(), many=True).data
+        return PriceSerializer(Price.objects.filter(is_active=True), many=True).data
