@@ -24,6 +24,10 @@ const LotSizePage = lazy(() => import('./pages/LotSizePage'))
 const RiskRewardPage = lazy(() => import('./pages/RiskRewardPage'))
 const GlossaryPage = lazy(() => import('./pages/GlossaryPage'))
 const ExchangesPage = lazy(() => import('./pages/ExchangesPage'))
+const ProfilePage = lazy(() => import('./pages/ProfilePage'))
+const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage'))
+const QuizzesPage = lazy(() => import('./pages/QuizzesPage'))
+const QuizPage = lazy(() => import('./pages/QuizPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
@@ -54,6 +58,10 @@ export default function App() {
           <Route path="/risk-reward" element={<RiskRewardPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/exchanges" element={<ExchangesPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/quizzes" element={<QuizzesPage />} />
+          <Route path="/quizzes/:id" element={<QuizPage />} />
           <Route path="/prices" element={<PricesPage />} />
           <Route path="/price/:slug" element={<PricePage />} />
           <Route path="/about" element={<AboutPage />} />

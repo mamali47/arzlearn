@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import TopBannerSlot from './TopBannerSlot'
 import Header from './Header'
 import Footer from './Footer'
+import ActivityPing from './ActivityPing'
 import MarketNav from './MarketNav'
 
 export default function Layout() {
@@ -18,6 +19,7 @@ export default function Layout() {
       <TopBannerSlot />
       <Header />
       <MarketNav />
+      <ActivityPing />
       <main id="main-content">
         <Outlet />
       </main>

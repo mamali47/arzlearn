@@ -2,7 +2,8 @@ import { NavLink } from 'react-router-dom'
 import './MarketNav.css'
 
 const LINKS = [['/prices', 'قیمت‌ها'], ['/market', 'داشبورد بازار'], ['/compare', 'مقایسه ارزها'], ['/watchlist', 'واچ‌لیست'],
-  ['/lot-size', 'لات سایز'], ['/risk-reward', 'ریسک به ریوارد'], ['/glossary', 'واژه‌نامه'], ['/exchanges', 'مقایسه صرافی‌ها']]
+  ['/lot-size', 'لات سایز'], ['/risk-reward', 'ریسک به ریوارد'], ['/glossary', 'واژه‌نامه'], ['/exchanges', 'مقایسه صرافی‌ها'],
+  ['/quizzes', 'آزمون'], ['/leaderboard', 'لیدربورد'], ['/profile', 'پروفایل من']]
 
 export default function MarketNav() {
   return (

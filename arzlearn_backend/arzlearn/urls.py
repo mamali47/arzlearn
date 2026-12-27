@@ -110,6 +110,7 @@ urlpatterns = [
     path('api/comments/', include('comments.urls')),
     path('api/prices/', include('prices.urls')),
     path('api/socials/', include('socials.urls')),
+    path('api/rewards/', include('rewards.urls')),
     path('api/glossary/', include('glossary.urls')),
     path('api/exchanges/', include('exchanges.urls')),
     path('api/economic-calendar/', include('economic_calendar.urls')),
