@@ -32,6 +32,10 @@ class Exchange(models.Model):
         max_length=200, verbose_name='توضیحات کوتاه'
     )
     registration_url = models.URLField(verbose_name='لینک ثبت‌نام')
+    has_futures = models.BooleanField('معاملات فیوچرز', default=False)
+    requires_kyc = models.BooleanField('احراز هویت اجباری', default=False)
+    max_leverage = models.CharField('حداکثر اهرم', max_length=20, blank=True)
+    coins_count = models.PositiveIntegerField('تعداد ارزها', null=True, blank=True)
     order = models.PositiveIntegerField(default=0, verbose_name='ترتیب نمایش')
     is_active = models.BooleanField(default=True, verbose_name='فعال')
 

@@ -20,6 +20,10 @@ const PricesPage = lazy(() => import('./pages/PricesPage'))
 const MarketPage = lazy(() => import('./pages/MarketPage'))
 const ComparePage = lazy(() => import('./pages/ComparePage'))
 const WatchlistPage = lazy(() => import('./pages/WatchlistPage'))
+const LotSizePage = lazy(() => import('./pages/LotSizePage'))
+const RiskRewardPage = lazy(() => import('./pages/RiskRewardPage'))
+const GlossaryPage = lazy(() => import('./pages/GlossaryPage'))
+const ExchangesPage = lazy(() => import('./pages/ExchangesPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
@@ -46,6 +50,10 @@ export default function App() {
           <Route path="/market" element={<MarketPage />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/watchlist" element={<WatchlistPage />} />
+          <Route path="/lot-size" element={<LotSizePage />} />
+          <Route path="/risk-reward" element={<RiskRewardPage />} />
+          <Route path="/glossary" element={<GlossaryPage />} />
+          <Route path="/exchanges" element={<ExchangesPage />} />
           <Route path="/prices" element={<PricesPage />} />
           <Route path="/price/:slug" element={<PricePage />} />
           <Route path="/about" element={<AboutPage />} />

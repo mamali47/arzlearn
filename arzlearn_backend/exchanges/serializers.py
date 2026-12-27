@@ -8,7 +8,8 @@ class ExchangeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Exchange
-        fields = ('id', 'name', 'logo', 'maker_fee', 'taker_fee', 'rating', 'short_description', 'registration_url', 'order')
+        fields = ('id', 'name', 'logo', 'maker_fee', 'taker_fee', 'rating', 'short_description', 'registration_url', 'order',
+                  'has_futures', 'requires_kyc', 'max_leverage', 'coins_count')
 
     def get_logo(self, obj):
         request = self.context.get('request')

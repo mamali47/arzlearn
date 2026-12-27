@@ -119,6 +119,10 @@ export interface Exchange {
   short_description: string
   registration_url: string
   order: number
+  has_futures: boolean
+  requires_kyc: boolean
+  max_leverage: string
+  coins_count: number | null
 }
 
 export type EconomicEventImportance = 'high' | 'medium' | 'low'
