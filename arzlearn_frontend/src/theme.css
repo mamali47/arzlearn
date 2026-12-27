@@ -1,0 +1,70 @@
+/* لایه‌ی ظاهر جدید. برای برگشتن به ظاهر قبلی، import آن را از main.tsx بردارید. */
+:root {
+  --color-primary: #6d4aff; --color-primary-dark: #5532e6; --color-accent: #06b6d4;
+  --color-bg: #f5f4fb; --color-surface: #ffffff; --color-border: #e6e3f5;
+  --color-text: #17142b; --color-text-muted: #66627d;
+  --radius-md: 14px; --radius-lg: 22px; --shadow-card: 0 10px 30px rgba(56, 40, 130, .08);
+  --gradient: linear-gradient(120deg, #6d4aff, #2563eb 55%, #06b6d4);
+}
+[data-theme='dark'] {
+  --color-primary: #8b6dff; --color-primary-dark: #a996ff; --color-accent: #22d3ee;
+  --color-bg: #080913; --color-surface: #11132200; --color-surface: #111322; --color-border: #24273f;
+  --color-text: #f0efff; --color-text-muted: #9d9bbb; --shadow-card: 0 14px 40px rgba(0, 0, 0, .45);
+}
+body {
+  background-image: radial-gradient(900px 500px at 90% -10%, rgba(109, 74, 255, .18), transparent),
+    radial-gradient(700px 400px at 0% 10%, rgba(6, 182, 212, .12), transparent);
+  background-repeat: no-repeat;
+}
+#root .site-header { background: color-mix(in srgb, var(--color-surface) 75%, transparent); backdrop-filter: blur(16px); }
+#root .btn-primary, #root .market-btn--primary, #root .hero__cta { background: var(--gradient); color: #fff; border: 0; }
+#root .card { border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+#root .market-grid > .card, #root .article-card { transition: transform .2s, box-shadow .2s; }
+#root .market-grid > .card:hover, #root .article-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(109, 74, 255, .22); }
+#root .article-card { border-radius: var(--radius-lg); overflow: hidden; }
+#root main > .container > h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin-block: 20px; }
+#root .market-select { min-height: 46px; max-width: 100%; }
+#root .market-btn { min-height: 44px; cursor: pointer; border-radius: var(--radius-md); }
+#root .market-btn:disabled { opacity: .5; cursor: default; }
+#root :is(button, a, input, select):focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+#root .market-table { border-collapse: separate; border-spacing: 0; overflow: hidden; }
+#root .market-table tr:hover { background: rgba(109, 74, 255, .07); }
+#root .price-row { border-radius: var(--radius-md); }
+#root .price-row:hover { background: rgba(109, 74, 255, .07); }
+
+.market-nav { padding-block: 10px; }
+.market-nav__groups, .market-nav__panel { display: flex; gap: 8px; flex-wrap: wrap; }
+.market-nav button, .market-nav__panel a { font: inherit; color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.market-nav button[aria-expanded='true'], .market-nav__panel a.active { background: var(--gradient); color: #fff; }
+.market-nav__panel { margin-top: 8px; padding: 12px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
+
+.hero { margin-block: 12px 28px; }
+.hero__box { padding: clamp(24px, 5vw, 56px); border-radius: 28px; color: #fff;
+  background: radial-gradient(500px 300px at 10% 0, rgba(34, 211, 238, .55), transparent), linear-gradient(130deg, #1b1247, #3a22a8 60%, #1d4ed8); }
+.hero__box h1 { margin: 0; font-size: clamp(1.6rem, 4.5vw, 3rem); line-height: 1.6; max-width: 18em; }
+.hero__box em { font-style: normal; color: #67e8f9; }
+.hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero__actions a { padding: 10px 26px; border-radius: 999px; font-weight: 700; }
+.hero__ghost { border: 1px solid rgba(255, 255, 255, .45); }
+.hero__ticker { display: flex; gap: 10px; overflow-x: auto; padding-block: 14px; }
+.hero__ticker a { display: flex; flex-shrink: 0; align-items: center; gap: 8px; padding: 8px 16px;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; }
+.hero__ticker .up { color: var(--color-success); }
+.hero__ticker .down { color: var(--color-danger); }
+.hero__tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.hero__tiles a { display: flex; flex-direction: column; align-items: center; padding: 16px 8px; text-align: center;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); transition: transform .2s; }
+.hero__tiles a:hover { transform: translateY(-4px); border-color: var(--color-primary); }
+.hero__tiles span { font-size: 1.8rem; }
+
+.bottom-nav { display: none; }
+@media (max-width: 768px) {
+  .hero__tiles { grid-template-columns: repeat(3, 1fr); }
+  .market-nav__groups { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+  .bottom-nav { display: flex; position: fixed; inset: auto 0 0 0; z-index: 40; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: var(--color-surface); border-top: 1px solid var(--color-border); }
+  .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; font-size: .72rem; color: var(--color-text-muted); }
+  .bottom-nav a.active { color: var(--color-primary); font-weight: 700; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}

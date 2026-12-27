@@ -33,6 +33,7 @@ const JournalPage = lazy(() => import('./pages/JournalPage'))
 const AlertsPage = lazy(() => import('./pages/AlertsPage'))
 const WhalesPage = lazy(() => import('./pages/WhalesPage'))
 const BooksPage = lazy(() => import('./pages/BooksPage'))
+const PaymentResultPage = lazy(() => import('./pages/PaymentResultPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
@@ -72,6 +73,7 @@ export default function App() {
           <Route path="/alerts" element={<AlertsPage />} />
           <Route path="/whales" element={<WhalesPage />} />
           <Route path="/books" element={<BooksPage />} />
+          <Route path="/payment-result" element={<PaymentResultPage />} />
           <Route path="/prices" element={<PricesPage />} />
           <Route path="/price/:slug" element={<PricePage />} />
           <Route path="/about" element={<AboutPage />} />

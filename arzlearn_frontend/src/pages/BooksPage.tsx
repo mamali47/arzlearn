@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
+import PayButton from '../components/PayButton'
 import { useAuth } from '../context/AuthContext'
 import { useSEO } from '../hooks/useSEO'
 
@@ -39,7 +40,7 @@ export default function BooksPage() {
             <p>{b.price ? `${b.price.toLocaleString('fa-IR')} تومان` : 'رایگان'}</p>
             {!user ? <Link to="/login">برای دریافت وارد شوید</Link>
               : b.owned ? <button className="market-btn" onClick={() => download(b.id)}>دانلود PDF</button>
-                : <p className="text-muted">خرید آنلاین به‌زودی فعال می‌شود.</p>}
+                : <PayButton kind="book" id={b.id} label="خرید" />}
           </div>
         ))}
       </div>

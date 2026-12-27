@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
+import PayButton from '../components/PayButton'
 import { useAuth } from '../context/AuthContext'
 import { useSEO } from '../hooks/useSEO'
 
@@ -53,6 +54,7 @@ export default function JournalPage() {
       {summary && !summary.premium && (
         <p>{summary.used} از {summary.limit} ثبت رایگان این هفته. پلن ویژه (ماهی ۲۴۹٬۰۰۰ تومان): ثبت نامحدود و آمار عملکرد.</p>
       )}
+      {summary && <PayButton kind="journal" label={summary.premium ? 'تمدید ۳۰ روزه' : 'خرید پلن ویژه'} />}
       {s && (
         <div className="card price-page__value-box">
           <p>معاملات بسته: {s.closed}، موفق: {s.wins}، ناموفق: {s.losses}، درصد موفقیت: {s.win_rate}%</p>

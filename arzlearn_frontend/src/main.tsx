@@ -5,6 +5,7 @@ import App from './App'
 import { AuthProvider } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
 import './index.css'
+import './theme.css'
 
 // نکته: اینجا عمداً createRoot است، نه hydrateRoot. HTML ایستایی که
 // generate_static_pages می‌سازد (div.pre) ساختار DOM ری‌اکت را ندارد؛ پس

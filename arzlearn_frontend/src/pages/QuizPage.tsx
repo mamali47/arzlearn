@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import apiClient from '../api/client'
+import PayButton from '../components/PayButton'
 import { useAuth } from '../context/AuthContext'
 
 interface Quiz { title: string; allowed: boolean; questions: { id: number; text: string; choices: string[] }[] }
@@ -33,7 +34,12 @@ export default function QuizPage() {
     )
   if (!quiz) return <p className="container">در حال بارگذاری...</p>
   if (!quiz.allowed)
-    return <p className="container">قبلاً در این آزمون شرکت کرده‌اید. آزمون مجدد ۳۰٬۰۰۰ تومان است و درگاه پرداخت به‌زودی فعال می‌شود.</p>
+    return (
+      <div className="container">
+        <p>قبلاً در این آزمون شرکت کرده‌اید.</p>
+        <PayButton kind="retake" id={Number(id)} label="آزمون مجدد (۳۰٬۰۰۰ تومان)" />
+      </div>
+    )
 
   const submit = () => {
     setBusy(true)

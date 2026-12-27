@@ -4,6 +4,7 @@ import Header from './Header'
 import Footer from './Footer'
 import AlertWatcher from './AlertWatcher'
 import ActivityPing from './ActivityPing'
+import BottomNav from './BottomNav'
 import MarketNav from './MarketNav'
 
 export default function Layout() {
@@ -26,6 +27,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <BottomNav />
     </>
   )
 }
