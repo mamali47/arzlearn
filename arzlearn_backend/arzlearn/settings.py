@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'prices',
     'glossary',
     'rewards',
+    'tools',
     'socials',
     'exchanges',
     'economic_calendar',
