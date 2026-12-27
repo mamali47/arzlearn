@@ -31,6 +31,8 @@ const QuizPage = lazy(() => import('./pages/QuizPage'))
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'))
 const JournalPage = lazy(() => import('./pages/JournalPage'))
 const AlertsPage = lazy(() => import('./pages/AlertsPage'))
+const WhalesPage = lazy(() => import('./pages/WhalesPage'))
+const BooksPage = lazy(() => import('./pages/BooksPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
@@ -68,6 +70,8 @@ export default function App() {
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/journal" element={<JournalPage />} />
           <Route path="/alerts" element={<AlertsPage />} />
+          <Route path="/whales" element={<WhalesPage />} />
+          <Route path="/books" element={<BooksPage />} />
           <Route path="/prices" element={<PricesPage />} />
           <Route path="/price/:slug" element={<PricePage />} />
           <Route path="/about" element={<AboutPage />} />

@@ -4,6 +4,7 @@ import time
 from django.core.management.base import BaseCommand
 
 from prices.market import update_market
+from extras.whales import update_whales
 from tools.services import check_alerts
 from prices.services import update_all_prices
 
@@ -40,6 +41,7 @@ class Command(BaseCommand):
                 update_market()
                 if update_all_prices():
                     check_alerts()
+                    update_whales()
                     self.stdout.write(self.style.SUCCESS('قیمت‌ها با موفقیت بروزرسانی شدند.'))
                 else:
                     self.stderr.write(self.style.WARNING(

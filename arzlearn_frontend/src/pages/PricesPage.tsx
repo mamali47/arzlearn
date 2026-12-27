@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { usePrices } from '../hooks/usePrices'
 import { useSEO } from '../hooks/useSEO'
+import AlertButton from '../components/AlertButton'
 import { PriceRow } from '../components/PriceWidget'
 import '../components/PriceWidget.css'
 
@@ -21,8 +22,8 @@ export default function PricesPage() {
         {isLoading && prices.length === 0 ? (
           <p className="text-muted">در حال دریافت قیمت‌ها...</p>
         ) : (
-          <ul className="price-widget__list">
-            {list.map((p) => <PriceRow key={p.slug} price={p} />)}
+          <ul className="price-widget__list prices-list">
+            {list.map((p) => <PriceRow key={p.slug} price={p} action={<AlertButton slug={p.slug} name={p.name_fa} />} />)}
           </ul>
         )}
       </div>

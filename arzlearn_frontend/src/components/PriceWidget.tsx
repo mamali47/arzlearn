@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react'
 import Link from './SiteLink'
 import { usePrices } from '../hooks/usePrices'
 import { usd } from '../utils/money'
 import type { Price } from '../api/types'
 import './PriceWidget.css'
 
-export function PriceRow({ price }: { price: Price }) {
+export function PriceRow({ price, action }: { price: Price; action?: ReactNode }) {
   return (
     <li className="price-row">
       <Link to={`/price/${price.slug}`} className="price-row__link">
@@ -22,6 +23,7 @@ export function PriceRow({ price }: { price: Price }) {
           </span>
         </div>
       </Link>
+      {action}
     </li>
   )
 }
