@@ -1,15 +1,18 @@
-import { useRef } from 'react'
+import { useAutoScroll } from '../hooks/useAutoScroll'
 import ExchangeCard from './ExchangeCard'
 import type { Exchange } from '../api/types'
 import './ExchangeCarousel.css'
 
 export default function ExchangeCarousel({ items }: { items: Exchange[] }) {
-  const trackRef = useRef<HTMLDivElement>(null)
+  // اگر صرافی‌ها کم باشند تکرار می‌شوند تا نوار پر شود و حرکت کند
+  const set = items.length ? Array.from({ length: Math.ceil(8 / items.length) }, () => items).flat() : []
+  const track = useAutoScroll(30, set.length)
 
   function scrollByPage(direction: 1 | -1) {
-    const track = trackRef.current
-    if (!track) return
-    track.scrollBy({ left: direction * track.clientWidth, behavior: 'smooth' })
+    const el = track.current
+    if (!el) return
+    track.pause(4000)
+    el.scrollBy({ left: direction * el.clientWidth * 0.6, behavior: 'smooth' })
   }
 
   if (items.length === 0) return null
@@ -32,9 +35,9 @@ export default function ExchangeCarousel({ items }: { items: Exchange[] }) {
         </div>
       </div>
 
-      <div className="exchange-carousel__track" ref={trackRef}>
-        {items.map((exchange) => (
-          <div key={exchange.id} className="exchange-carousel__slide">
+      <div className="exchange-carousel__track" ref={track}>
+        {[...set, ...set].map((exchange, i) => (
+          <div key={`${exchange.id}-${i}`} className="exchange-carousel__slide" aria-hidden={i >= items.length}>
             <ExchangeCard exchange={exchange} />
           </div>
         ))}

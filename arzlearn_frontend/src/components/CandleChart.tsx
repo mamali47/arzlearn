@@ -3,7 +3,7 @@ import { CandlestickSeries, createChart } from 'lightweight-charts'
 import apiClient from '../api/client'
 import { usd } from '../utils/money'
 
-const RANGES = [['1', '۱ روز'], ['7', '۷ روز'], ['30', '۳۰ روز']]
+const RANGES = [['15m', '۱۵ دقیقه'], ['1h', '۱ ساعت'], ['4h', '۴ ساعت'], ['1d', 'روزانه'], ['1w', 'هفتگی']]
 type Candle = [number, number, number, number, number]
 
 const label = (c: Candle) =>
@@ -11,7 +11,7 @@ const label = (c: Candle) =>
 
 export default function CandleChart({ slug }: { slug: string }) {
   const box = useRef<HTMLDivElement>(null)
-  const [days, setDays] = useState('7')
+  const [interval, setTimeframe] = useState('4h')
   const [info, setInfo] = useState('در حال دریافت نمودار...')
 
   useEffect(() => {
@@ -30,36 +30,43 @@ export default function CandleChart({ slug }: { slug: string }) {
     })
     let alive = true
     setInfo('در حال دریافت نمودار...')
-    apiClient.get<Candle[]>(`/prices/${slug}/ohlc/?days=${days}`).then(({ data }) => {
+    let byTime = new Map<number, Candle>()
+    let last = ''
+    let first = true
+    // محور زمان به وقت محلی کاربر
+    const local = (ms: number) => Math.floor(ms / 1000) - new Date(ms).getTimezoneOffset() * 60
+    const load = () => apiClient.get<Candle[]>(`/prices/${slug}/ohlc/?interval=${interval}`).then(({ data }) => {
       if (!alive) return
       if (!data.length) return setInfo('داده‌ای برای نمودار نیست.')
-      // محور زمان به وقت محلی کاربر
-      const local = (ms: number) => Math.floor(ms / 1000) - new Date(ms).getTimezoneOffset() * 60
-      const byTime = new Map(data.map((c) => [local(c[0]), c]))
-      series.setData([...byTime].map(([time, c]) => ({ time: time as never, open: c[1], high: c[2], low: c[3], close: c[4] })))
+      byTime = new Map(data.map((c) => [local(c[0]), c]))
       const small = data[data.length - 1][4] < 1
       series.applyOptions({ priceFormat: { type: 'price', precision: small ? 8 : 2, minMove: small ? 1e-8 : 0.01 } })
-      chart.timeScale().fitContent()
-      const last = label(data[data.length - 1])
+      series.setData([...byTime].map(([time, c]) => ({ time: time as never, open: c[1], high: c[2], low: c[3], close: c[4] })))
+      if (first) chart.timeScale().setVisibleLogicalRange({ from: data.length - (el.clientWidth < 600 ? 60 : 130), to: data.length + 3 })
+      first = false
+      last = label(data[data.length - 1])
       setInfo(last)
-      chart.subscribeCrosshairMove((p) => {
-        const candle = byTime.get(p.time as unknown as number)
-        setInfo(candle ? label(candle) : last)
-      })
-    }).catch(() => alive && setInfo('نمودار فعلاً در دسترس نیست.'))
+    }).catch(() => alive && first && setInfo('برای این ارز یا این لحظه نمودار در دسترس نیست.'))
+    chart.subscribeCrosshairMove((p) => {
+      const candle = byTime.get(p.time as unknown as number)
+      if (candle || last) setInfo(candle ? label(candle) : last)
+    })
+    load()
+    const timer = window.setInterval(load, 60000)
     return () => {
       alive = false
+      window.clearInterval(timer)
       chart.remove()
     }
-  }, [slug, days])
+  }, [slug, interval])
 
   return (
     <div className="card candle">
       <div className="candle__head">
-        <h2>نمودار کندلی</h2>
+        <h2>نمودار کندلی <small className="text-muted">تایم‌فریم</small></h2>
         <div>
           {RANGES.map(([value, text]) => (
-            <button key={value} type="button" className="market-btn" aria-pressed={days === value} onClick={() => setDays(value)}>{text}</button>
+            <button key={value} type="button" className="market-btn" aria-pressed={interval === value} onClick={() => setTimeframe(value)}>{text}</button>
           ))}
         </div>
       </div>

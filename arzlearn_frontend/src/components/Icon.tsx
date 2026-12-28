@@ -18,11 +18,10 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS
 
-/** آیکون‌های اختصاصی ارزلرن: خط‌محور با هاله‌ی رنگی. */
+/** آیکون‌های اختصاصی ارزلرن: خط‌محور و ساده. */
 export default function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
   return (
     <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="16" cy="8" r="7" fill="#22d3ee" opacity=".22" />
       <path d={PATHS[name]} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )

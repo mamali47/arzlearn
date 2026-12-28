@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Donut } from '../components/Gauges'
 import NumberField from '../components/NumberField'
 import { useSEO } from '../hooks/useSEO'
 
@@ -18,7 +19,8 @@ export default function LotSizePage() {
   return (
     <div className="container">
       <h1>ماشین حساب لات سایز</h1>
-      <div className="market-grid">
+      <div className="calc">
+      <div className="card calc__form">
         <NumberField label="موجودی حساب (دلار)" value={balance} onChange={setBalance} />
         <NumberField label="درصد ریسک" value={risk} onChange={setRisk} />
         <NumberField label="قیمت ورود" value={entry} onChange={setEntry} />
@@ -32,15 +34,16 @@ export default function LotSizePage() {
           </select>
         </label>
       </div>
-      {units === null ? (
-        <p>قیمت ورود و حد ضرر را وارد کنید.</p>
-      ) : (
-        <div className="card price-page__value-box">
-          <p>مبلغ در ریسک: <span dir="ltr">${fmt(loss)}</span></p>
-          <p>حجم معامله: <span dir="ltr">{fmt(units)}</span> واحد</p>
-          <p>لات سایز: <strong dir="ltr">{fmt(units / Number(contract))}</strong></p>
-        </div>
-      )}
+      <div className="card calc__result">
+        <p>درصدی از حساب که در ریسک است</p>
+        <Donut value={Number(risk)} label="ریسک" color={Number(risk) > 3 ? '#f43f5e' : '#22c55e'} />
+        <p>مبلغ در ریسک: <b dir="ltr">${fmt(loss)}</b></p>
+        <p>حجم معامله: <b dir="ltr">{units === null ? '—' : fmt(units)}</b> واحد</p>
+        <p>لات سایز</p>
+        <strong className="calc__big" dir="ltr">{units === null ? '—' : fmt(units / Number(contract))}</strong>
+        {units === null && <p className="text-muted">قیمت ورود و حد ضرر را وارد کنید.</p>}
+      </div>
+      </div>
       <p className="text-muted">بدون احتساب کارمزد و اسپرد. اندازه قرارداد را با بروکر خود بررسی کنید.</p>
     </div>
   )

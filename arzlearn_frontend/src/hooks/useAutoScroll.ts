@@ -10,7 +10,7 @@ export function useAutoScroll(speed: number, count: number) {
 
   useEffect(() => {
     const el = ref.current
-    if (!el || !count || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!el || !count) return
     const sign = getComputedStyle(el).direction === 'rtl' ? -1 : 1
     let frame = 0
     let last = performance.now()

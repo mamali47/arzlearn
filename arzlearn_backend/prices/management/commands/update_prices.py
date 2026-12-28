@@ -26,8 +26,8 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument(
-            '--interval', type=float, default=420.0,
-            help='فاصله زمانی بروزرسانی بر حسب ثانیه (پیش‌فرض: ۴۲۰ ثانیه)',
+            '--interval', type=float, default=300.0,
+            help='فاصله زمانی بروزرسانی بر حسب ثانیه (پیش‌فرض: ۳۰۰ ثانیه)',
         )
 
     def handle(self, *args, **options):
