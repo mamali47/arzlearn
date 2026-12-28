@@ -10,7 +10,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import ActivityClock, Badge, Quiz, QuizAttempt, RetakeCredit, XPEvent
+from .models import ActivityClock, Badge, Quiz, QuizAttempt, RetakeCredit, RewardRule, XPEvent
 from .services import award
 
 
@@ -22,7 +22,16 @@ class ProfileView(APIView):
         level = int((xp / 100) ** 0.5) + 1
         earned = set(Badge.objects.filter(Q(required_xp__lte=xp) | Q(users=request.user)).values_list('pk', flat=True))
         attempts = QuizAttempt.objects.filter(user=request.user, saved=True).select_related('quiz').order_by('-created_at')
+        today = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
+        missions = []
+        for rule in RewardRule.objects.filter(xp__gt=0).order_by('pk'):
+            events = XPEvent.objects.filter(user=request.user, kind=rule.kind)
+            missions.append({
+                'kind': rule.kind, 'xp': rule.xp, 'limit': rule.daily_limit,
+                'done': events.filter(created_at__gte=today).count(),
+            })
         return Response({
+            'missions': missions,
             'name': request.user.get_public_name(), 'xp': xp, 'level': level,
             'next_level_xp': level ** 2 * 100,
             'badges': [{
