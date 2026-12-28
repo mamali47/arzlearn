@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { usePrices } from '../hooks/usePrices'
 import { useAutoScroll } from '../hooks/useAutoScroll'
+import { useAuth } from '../context/AuthContext'
 import Icon, { type IconName } from './Icon'
 import { usd } from '../utils/money'
 
@@ -8,6 +9,7 @@ const TILES: [string, IconName, string][] = [['/market', 'market', 'داشبور
 
 export default function Hero() {
   const { prices } = usePrices()
+  const { user } = useAuth()
   const top = prices.slice(0, 12)
   const ticker = useAutoScroll(40, top.length)
   return (
@@ -17,7 +19,9 @@ export default function Hero() {
         <p>بازار را دنبال کن، معاملاتت را ثبت کن و با یادگیری امتیاز بگیر.</p>
         <div className="hero__actions">
           <Link to="/prices" className="hero__cta">مشاهده قیمت‌ها</Link>
-          <Link to="/register" className="hero__ghost">شروع رایگان</Link>
+          {user
+            ? <Link to="/profile" className="hero__ghost">ماموریت‌ها و امتیازها</Link>
+            : <Link to="/register" className="hero__ghost">ثبت‌نام</Link>}
         </div>
       </div>
       <div className="hero__ticker" ref={ticker} dir="ltr">
