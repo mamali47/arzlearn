@@ -4,26 +4,11 @@ import { fetchPrice } from '../api/endpoints'
 import type { Price } from '../api/types'
 import { useSEO } from '../hooks/useSEO'
 import { usd } from '../utils/money'
+import AlertButton from '../components/AlertButton'
+import CandleChart from '../components/CandleChart'
 import WatchButton from '../components/WatchButton'
 import Breadcrumb from '../components/Breadcrumb'
 import './PricePage.css'
-
-function Chart({ points }: { points: number[] }) {
-  if (points.length < 2) return null
-  const min = Math.min(...points)
-  const range = Math.max(...points) - min || 1
-  const line = points
-    .map((v, i) => `${(i / (points.length - 1)) * 600},${190 - ((v - min) / range) * 180}`)
-    .join(' ')
-  return (
-    <div className="card">
-      <h2>نمودار ۷ روز اخیر</h2>
-      <svg viewBox="0 0 600 200" width="100%" role="img" aria-label="نمودار قیمت ۷ روز اخیر">
-        <polyline points={line} fill="none" stroke="var(--color-primary)" strokeWidth="2" />
-      </svg>
-    </div>
-  )
-}
 
 export default function PricePage() {
   const { slug = '' } = useParams<{ slug: string }>()
@@ -52,18 +37,26 @@ export default function PricePage() {
   return (
     <div className="price-page">
       <Breadcrumb items={[{ label: title }]} />
-      <div className="container price-page__content">
-        <h1>{title}</h1>
-        <div className="price-page__value-box card">
-          <span className="price-page__value" dir="ltr">{usd(price.price_value)}</span>
-          <span className={`price-page__change ${price.is_positive_change ? 'up' : 'down'}`}>
-            {price.is_positive_change ? '▲' : '▼'} {Math.abs(Number(price.change_percent))}%
-          </span>
+      <div className="container coin">
+        <header className="coin__head card">
+          <img src={price.image_url} alt="" width="56" height="56" />
+          <div>
+            <h1>{title}</h1>
+            <span className="text-muted">{price.symbol} | رتبه {price.rank ?? '—'}</span>
+          </div>
+          <div className="coin__price">
+            <strong dir="ltr">{usd(price.price_value)}</strong>
+            <span className={price.is_positive_change ? 'up' : 'down'}>
+              {price.is_positive_change ? '▲' : '▼'} {Math.abs(Number(price.change_percent))}%
+            </span>
+          </div>
+        </header>
+        <div className="market-grid">
+          <div className="card"><p className="text-muted">ارزش بازار</p><strong dir="ltr">{usd(price.market_cap)}</strong></div>
+          <div className="card"><p className="text-muted">حجم ۲۴ ساعته</p><strong dir="ltr">{usd(price.volume_24h)}</strong></div>
+          <div className="card"><WatchButton slug={price.slug} /> <AlertButton slug={price.slug} name={price.name_fa} /></div>
         </div>
-        <p>ارزش بازار: <span dir="ltr">{usd(price.market_cap)}</span></p>
-        <p>حجم معاملات ۲۴ ساعته: <span dir="ltr">{usd(price.volume_24h)}</span></p>
-        <WatchButton slug={price.slug} />
-        <Chart points={price.sparkline ?? []} />
+        <CandleChart slug={price.slug} />
         {price.description && <p>{price.description}</p>}
       </div>
     </div>

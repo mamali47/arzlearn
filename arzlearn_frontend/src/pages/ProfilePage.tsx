@@ -1,3 +1,4 @@
+import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
@@ -18,7 +19,7 @@ export default function ProfilePage() {
     if (user) apiClient.get<Profile>('/rewards/profile/').then((r) => setP(r.data)).catch(() => {})
   }, [user])
 
-  if (!user) return <p className="container"><Link to="/login">برای دیدن پروفایل وارد شوید</Link></p>
+  if (!user) return <LoginGate feature="user" />
   if (!p) return <p className="container">در حال بارگذاری...</p>
   return (
     <div className="container">

@@ -68,3 +68,37 @@ body {
   .bottom-nav a.active { color: var(--color-primary); font-weight: 700; }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
+
+/* دور دوم */
+.icon { flex-shrink: 0; vertical-align: middle; }
+.icon-badge { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 20px; color: #fff;
+  background: var(--gradient); box-shadow: 0 10px 24px rgba(109, 74, 255, .4); }
+.hero__tiles .icon-badge { font-size: 0; margin-bottom: 8px; }
+.market-nav button { display: inline-flex; align-items: center; gap: 6px; }
+.market-nav__groups { scrollbar-width: none; }
+#root .hero__ticker, #root .news-carousel__track { scrollbar-width: none; scroll-snap-type: none; scroll-behavior: auto; }
+#root .hero__ticker::-webkit-scrollbar, #root .news-carousel__track::-webkit-scrollbar, .market-nav__groups::-webkit-scrollbar { display: none; }
+#root .news-carousel__slide { scroll-snap-align: none; }
+#root .news-carousel__arrows button { background: var(--color-surface); color: var(--color-text); }
+#root .site-header .btn-primary { white-space: nowrap; }
+.gate { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-block: 28px; padding: clamp(20px, 5vw, 48px);
+  border: 1px solid var(--color-border); border-radius: 28px; background: var(--color-surface); box-shadow: var(--shadow-card); }
+.gate__art { width: 100%; }
+.gate .hero__ghost { border-color: var(--color-primary); }
+.coin { padding-block: 16px; }
+#root .coin__head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 20px; }
+.coin__head h1 { margin: 0; font-size: 1.4rem; }
+.coin__price { margin-inline-start: auto; display: flex; align-items: center; gap: 12px; }
+.coin__price strong { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+.coin .up { color: var(--color-success); }
+.coin .down { color: var(--color-danger); }
+.coin .market-grid > .card { padding: 16px; }
+#root .candle { padding: 16px; }
+.candle__head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+#root .candle__head button[aria-pressed='true'] { background: var(--gradient); color: #fff; }
+.candle__box { height: 420px; }
+@media (max-width: 768px) {
+  .gate { grid-template-columns: 1fr; }
+  .candle__box { height: 320px; }
+  #root .site-header .btn-primary { font-size: 12px; padding: 8px 10px; }
+}

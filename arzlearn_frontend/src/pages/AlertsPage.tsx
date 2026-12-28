@@ -1,3 +1,4 @@
+import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
@@ -20,7 +21,7 @@ export default function AlertsPage() {
   const load = () => apiClient.get<Alert[]>('/tools/alerts/').then((r) => setItems(r.data))
   useEffect(() => { if (user) load().catch(() => {}) }, [user])
 
-  if (!user) return <p className="container"><Link to="/login">برای استفاده وارد شوید</Link></p>
+  if (!user) return <LoginGate feature="bell" />
 
   const add = () => {
     if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission()

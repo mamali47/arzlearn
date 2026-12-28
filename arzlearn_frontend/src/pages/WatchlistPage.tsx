@@ -1,3 +1,4 @@
+import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchWatchlist } from '../api/market'
@@ -16,6 +17,8 @@ export default function WatchlistPage() {
   useEffect(() => {
     if (user) fetchWatchlist().then(setSlugs).catch(() => {})
   }, [user])
+
+  if (!user) return <LoginGate feature="star" />
 
   const mine = prices.filter((p) => slugs.includes(p.slug))
   return (

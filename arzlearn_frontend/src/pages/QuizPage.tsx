@@ -1,3 +1,4 @@
+import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import apiClient from '../api/client'
@@ -20,7 +21,7 @@ export default function QuizPage() {
     if (user) apiClient.get<Quiz>(`/rewards/quizzes/${id}/`).then((r) => setQuiz(r.data)).catch(() => {})
   }, [id, user])
 
-  if (!user) return <p className="container"><Link to="/login">برای شرکت در آزمون وارد شوید</Link></p>
+  if (!user) return <LoginGate feature="quiz" />
   if (result)
     return (
       <div className="container">

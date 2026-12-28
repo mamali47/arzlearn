@@ -1,12 +1,13 @@
 import { NavLink } from 'react-router-dom'
+import Icon, { type IconName } from './Icon'
 
-const ITEMS = [['/', '🏠', 'خانه'], ['/prices', '💰', 'قیمت‌ها'], ['/market', '📊', 'بازار'], ['/watchlist', '⭐', 'واچ‌لیست'], ['/profile', '👤', 'پروفایل']]
+const ITEMS: [string, IconName, string][] = [['/', 'home', 'خانه'], ['/prices', 'prices', 'قیمت‌ها'], ['/market', 'market', 'بازار'], ['/watchlist', 'star', 'واچ‌لیست'], ['/profile', 'user', 'پروفایل']]
 
 export default function BottomNav() {
   return (
     <nav className="bottom-nav" aria-label="دسترسی سریع">
       {ITEMS.map(([to, icon, label]) => (
-        <NavLink key={to} to={to} end={to === '/'}><span aria-hidden="true">{icon}</span>{label}</NavLink>
+        <NavLink key={to} to={to} end={to === '/'}><Icon name={icon} />{label}</NavLink>
       ))}
     </nav>
   )

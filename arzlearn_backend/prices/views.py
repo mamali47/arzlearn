@@ -3,6 +3,7 @@ from rest_framework import generics, permissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .ohlc import get_ohlc
 from .models import MarketSnapshot, Price, WatchlistItem
 from .serializers import PriceDetailSerializer, PriceSerializer
 
@@ -60,3 +61,15 @@ class WatchlistAPIView(APIView):
     def delete(self, request):
         WatchlistItem.objects.filter(user=request.user, price__slug=request.query_params.get('slug')).delete()
         return self._list(request)
+
+
+class OhlcAPIView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request, slug):
+        price = get_object_or_404(Price, slug=slug, is_active=True)
+        days = request.query_params.get('days')
+        data = get_ohlc(price.coingecko_id, days if days in ('1', '7', '30') else '7')
+        if data is None:
+            return Response({'detail': 'نمودار فعلاً در دسترس نیست.'}, status=503)
+        return Response(data)

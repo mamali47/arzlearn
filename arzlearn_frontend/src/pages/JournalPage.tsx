@@ -1,3 +1,4 @@
+import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
@@ -31,7 +32,7 @@ export default function JournalPage() {
   ]).catch(() => setError('دریافت اطلاعات ناموفق بود.'))
   useEffect(() => { if (user) load() }, [user, page])
 
-  if (!user) return <p className="container"><Link to="/login">برای استفاده وارد شوید</Link></p>
+  if (!user) return <LoginGate feature="journal" />
 
   const save = () => {
     const body = { ...form, exit: form.exit || null }

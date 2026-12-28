@@ -1,3 +1,4 @@
+import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
@@ -22,7 +23,7 @@ export default function PortfolioPage() {
   const load = () => apiClient.get<Holding[]>('/tools/holdings/').then((r) => setItems(r.data))
   useEffect(() => { if (user) load().catch(() => setError('دریافت اطلاعات ناموفق بود.')) }, [user])
 
-  if (!user) return <p className="container"><Link to="/login">برای استفاده وارد شوید</Link></p>
+  if (!user) return <LoginGate feature="portfolio" />
 
   const value = (h: Holding) => Number(h.amount) * Number(prices.find((p) => p.slug === h.coin)?.price_value ?? 0)
   const add = () => apiClient.post('/tools/holdings/', { coin, amount, exchange })
