@@ -1,3 +1,5 @@
+import { Equity } from '../components/Gauges'
+import PageHero from '../components/PageHero'
 import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -51,7 +53,7 @@ export default function JournalPage() {
 
   return (
     <div className="container">
-      <h1>ژورنال معاملاتی</h1>
+      <PageHero icon="journal" title="ژورنال معاملاتی" text="معاملاتت را ثبت و تحلیل کن" />
       {summary && !summary.premium && (
         <p>{summary.used} از {summary.limit} ثبت رایگان این هفته. پلن ویژه (ماهی ۲۴۹٬۰۰۰ تومان): ثبت نامحدود و آمار عملکرد.</p>
       )}
@@ -62,6 +64,10 @@ export default function JournalPage() {
           <p>میانگین سود: <span dir="ltr">{s.avg_win}</span>، میانگین ضرر: <span dir="ltr">{s.avg_loss}</span>، جمع کل: <span dir="ltr">{s.total}</span></p>
         </div>
       )}
+      {summary && !summary.premium && (
+        <div className="track"><i className="bar" style={{ width: `${Math.min(100, (summary.used / summary.limit) * 100)}%` }} /></div>
+      )}
+      <Equity values={trades.filter((t) => t.pnl !== null).map((t) => t.pnl!).reverse()} />
       <div className="market-grid">
         {FIELDS.map(([key, label, type]) => (
           <label className="market-field" key={key}>{label}

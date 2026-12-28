@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero'
 import { useState } from 'react'
 import { Donut } from '../components/Gauges'
 import NumberField from '../components/NumberField'
@@ -18,7 +19,7 @@ export default function LotSizePage() {
 
   return (
     <div className="container">
-      <h1>ماشین حساب لات سایز</h1>
+      <PageHero icon="calc" title="ماشین حساب لات سایز" text="حجم معامله را با ریسک حساب کن" />
       <div className="calc">
       <div className="card calc__form">
         <NumberField label="موجودی حساب (دلار)" value={balance} onChange={setBalance} />

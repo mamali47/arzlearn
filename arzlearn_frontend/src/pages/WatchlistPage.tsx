@@ -1,3 +1,5 @@
+import Breadth from '../components/Breadth'
+import PageHero from '../components/PageHero'
 import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -23,7 +25,8 @@ export default function WatchlistPage() {
   const mine = prices.filter((p) => slugs.includes(p.slug))
   return (
     <div className="container">
-      <h1>واچ‌لیست من</h1>
+      <PageHero icon="star" title="واچ‌لیست من" text="ارزهای منتخب تو" />
+      <Breadth prices={mine} />
       {!user ? (
         <p><Link to="/login">برای دیدن واچ‌لیست وارد شوید</Link></p>
       ) : mine.length === 0 ? (

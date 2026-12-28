@@ -1,3 +1,4 @@
+import { Donut } from '../components/Gauges'
 import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -25,8 +26,8 @@ export default function ProfilePage() {
     <div className="container">
       <h1>{p.name}</h1>
       <div className="card price-page__value-box">
+        <Donut value={(100 * (p.xp - (p.level - 1) ** 2 * 100)) / (p.next_level_xp - (p.level - 1) ** 2 * 100)} label="پیشرفت تا لول بعد" />
         <p>لول {p.level}، {p.xp} XP</p>
-        <progress value={p.xp} max={p.next_level_xp} />
         <p className="text-muted">لول بعد در {p.next_level_xp} XP</p>
       </div>
       <h2>نشان‌های افتخار</h2>

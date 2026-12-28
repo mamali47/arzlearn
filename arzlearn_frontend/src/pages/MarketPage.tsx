@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchMarket, type Market } from '../api/market'
@@ -40,7 +41,7 @@ export default function MarketPage() {
 
   return (
     <div className="container">
-      <h1>داشبورد بازار</h1>
+      <PageHero icon="market" title="داشبورد بازار" text="نبض بازار در یک صفحه" />
       <div className="market-grid">
         <div className="card stat"><p>ارزش کل بازار</p><strong dir="ltr">{compact(s.market_cap)}</strong></div>
         <div className="card stat"><p>حجم ۲۴ ساعته</p><strong dir="ltr">{compact(s.volume)}</strong></div>

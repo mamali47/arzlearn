@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
@@ -28,13 +29,13 @@ export default function BooksPage() {
 
   return (
     <div className="container">
-      <h1>کتاب‌های آموزشی</h1>
+      <PageHero icon="glossary" title="کتاب‌های آموزشی" text="یادگیری عمیق‌تر با کتاب‌های ارزلرن" />
       {error && <p>{error}</p>}
       {books.length === 0 && <p>به‌زودی.</p>}
       <div className="market-grid">
         {books.map((b) => (
           <div className="card" key={b.id}>
-            {b.cover && <img src={b.cover} alt={b.title} style={{ maxWidth: '100%' }} />}
+            {b.cover ? <img src={b.cover} alt={b.title} style={{ maxWidth: '100%' }} /> : <div className="cover">{b.title}</div>}
             <h3>{b.title}</h3>
             <p>{b.description}</p>
             <p>{b.price ? `${b.price.toLocaleString('fa-IR')} تومان` : 'رایگان'}</p>

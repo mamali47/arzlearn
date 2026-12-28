@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero'
 import { useEffect, useState } from 'react'
 import apiClient from '../api/client'
 import { useSEO } from '../hooks/useSEO'
@@ -18,12 +19,13 @@ export default function GlossaryPage() {
 
   return (
     <div className="container">
-      <h1>واژه‌نامه کریپتو</h1>
+      <PageHero icon="glossary" title="واژه‌نامه کریپتو" text="زبان بازار را یاد بگیر" />
       <input className="market-select" placeholder="جستجوی اصطلاح..." value={query} onChange={(e) => setQuery(e.target.value)} />
       {terms === null ? <p>در حال بارگذاری...</p> : list.length === 0 ? <p>اصطلاحی پیدا نشد.</p> : null}
       <div className="market-grid">
         {list.map((t) => (
           <div className="card" key={t.id}>
+            <span className="letter">{t.title[0]}</span>
             <h3>{t.title} {t.english && <small className="text-muted" dir="ltr">{t.english}</small>}</h3>
             <p>{t.definition}</p>
           </div>

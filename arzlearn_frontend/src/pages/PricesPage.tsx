@@ -1,3 +1,5 @@
+import Breadth from '../components/Breadth'
+import PageHero from '../components/PageHero'
 import { useState } from 'react'
 import { usePrices } from '../hooks/usePrices'
 import { useSEO } from '../hooks/useSEO'
@@ -15,9 +17,10 @@ export default function PricesPage() {
 
   return (
     <div className="container">
-      <h1>قیمت لحظه‌ای ارزهای دیجیتال</h1>
+      <PageHero icon="prices" title="قیمت لحظه‌ای ارزهای دیجیتال" text="صد ارز برتر با قیمت دلاری" />
       <input className="prices-search card" value={query} placeholder="جستجوی ارز..."
         onChange={(e) => setQuery(e.target.value)} />
+      <Breadth prices={list} />
       <div className="price-widget card">
         {isLoading && prices.length === 0 ? (
           <p className="text-muted">در حال دریافت قیمت‌ها...</p>

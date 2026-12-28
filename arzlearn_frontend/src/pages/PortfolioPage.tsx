@@ -1,3 +1,5 @@
+import { Allocation } from '../components/Gauges'
+import PageHero from '../components/PageHero'
 import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -31,8 +33,10 @@ export default function PortfolioPage() {
 
   return (
     <div className="container">
-      <h1>پورتفولیوی مجازی</h1>
+      <PageHero icon="portfolio" title="پورتفولیوی مجازی" text="همه‌ی دارایی‌ها در یک نگاه" />
       <h2>ارزش کل: <span dir="ltr">{usd(items.reduce((sum, h) => sum + value(h), 0))}</span></h2>
+      <Allocation items={Object.entries(items.reduce<Record<string, number>>(
+        (all, h) => ({ ...all, [h.name]: (all[h.name] ?? 0) + value(h) }), {}))} />
       <div className="market-grid">
         <label className="market-field">ارز
           <select className="market-select" value={coin} onChange={(e) => setCoin(e.target.value)}>

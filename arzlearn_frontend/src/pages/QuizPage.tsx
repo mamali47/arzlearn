@@ -1,3 +1,4 @@
+import { Donut } from '../components/Gauges'
 import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -25,7 +26,8 @@ export default function QuizPage() {
   if (result)
     return (
       <div className="container">
-        <h1>نتیجه: {result.score}%</h1>
+        <h1>نتیجه آزمون</h1>
+        <Donut value={result.score} label="نتیجه" color={result.passed ? '#22c55e' : '#f43f5e'} />
         <p>{result.passed ? 'قبول شدید 🎉' : 'این بار قبول نشدید.'}</p>
         <button className="market-btn" disabled={saved}
           onClick={() => apiClient.post(`/rewards/attempts/${result.attempt}/save/`).then(() => setSaved(true)).catch(() => {})}>
@@ -50,6 +52,7 @@ export default function QuizPage() {
   return (
     <div className="container">
       <h1>{quiz.title}</h1>
+      <progress style={{ width: '100%' }} value={Object.keys(answers).length} max={quiz.questions.length || 1} />
       {quiz.questions.map((q) => (
         <fieldset className="card" key={q.id}>
           <legend>{q.text}</legend>

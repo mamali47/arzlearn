@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero'
 import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -31,7 +32,7 @@ export default function AlertsPage() {
 
   return (
     <div className="container">
-      <h1>هشدار قیمت</h1>
+      <PageHero icon="bell" title="هشدار قیمت" text="وقتی قیمت رسید خبرت می‌کنیم" />
       <div className="market-grid">
         <select className="market-select" aria-label="ارز" value={coin} onChange={(e) => setCoin(e.target.value)}>
           {prices.map((p) => <option key={p.slug} value={p.slug}>{p.name_fa}</option>)}
@@ -43,13 +44,24 @@ export default function AlertsPage() {
         <button className="market-btn" onClick={add} disabled={!target}>ثبت هشدار</button>
       </div>
       {error && <p>{error}</p>}
-      {items.map((a) => (
-        <p key={a.id}>
-          {a.name} {a.direction === 'above' ? 'بالاتر از' : 'پایین‌تر از'} <span dir="ltr">${Number(a.target)}</span>
-          {a.triggered_at ? ' ✓ ارسال شد' : ''}{' '}
-          <button className="market-btn" onClick={() => apiClient.delete(`/tools/alerts/${a.id}/`).then(load)}>حذف</button>
-        </p>
-      ))}
+      <div className="market-grid">
+        {items.map((a) => {
+          const coin = prices.find((p) => p.slug === a.coin)
+          const now = Number(coin?.price_value ?? 0)
+          const goal = Number(a.target)
+          const near = a.triggered_at ? 100 : now && goal ? (Math.min(now, goal) / Math.max(now, goal)) * 100 : 0
+          return (
+            <div className="card stat" key={a.id}>
+              {coin && <img src={coin.image_url} alt="" width="40" height="40" />}
+              <h3>{a.name}</h3>
+              <p>{a.direction === 'above' ? 'بالاتر از' : 'پایین‌تر از'} <b dir="ltr">${goal}</b></p>
+              <div className="track"><i className="bar" style={{ width: `${near}%` }} /></div>
+              <p className="text-muted">{a.triggered_at ? 'ارسال شد ✓' : `فاصله تا هدف: ${(100 - near).toFixed(1)}%`}</p>
+              <button className="market-btn" onClick={() => apiClient.delete(`/tools/alerts/${a.id}/`).then(load)}>حذف</button>
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }

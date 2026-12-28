@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import apiClient from '../api/client'
 import { useAuth } from '../context/AuthContext'
 
-export interface Alert { id: number; name: string; direction: string; target: string; triggered_at: string | null }
+export interface Alert { id: number; coin: string; name: string; direction: string; target: string; triggered_at: string | null }
 
 /** تا وقتی سایت باز است، برای هشدارهای فعال‌شده نوتیف مرورگر نشان می‌دهد. */
 export default function AlertWatcher() {

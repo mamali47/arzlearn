@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero'
 import { useEffect, useState } from 'react'
 import { fetchExchanges } from '../api/endpoints'
 import type { Exchange } from '../api/types'
@@ -30,7 +31,7 @@ export default function ExchangesPage() {
 
   return (
     <div className="container">
-      <h1>مقایسه صرافی‌ها</h1>
+      <PageHero icon="exchange" title="مقایسه صرافی‌ها" text="کارمزد و امکانات را کنار هم بگذار" />
       {items.length < 2 ? (
         <p>برای مقایسه حداقل دو صرافی لازم است.</p>
       ) : (
@@ -41,6 +42,16 @@ export default function ExchangesPage() {
                 onChange={(e) => setPicked(picked.map((old, j) => (j === i ? Number(e.target.value) : old)))}>
                 {items.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
               </select>
+            ))}
+          </div>
+          <div className="market-grid">
+            {chosen.map((x, i) => (
+              <div className="card stat" key={i}>
+                {x.logo ? <img src={x.logo} alt="" width="72" height="72" /> : <span className="letter">{x.name[0]}</span>}
+                <h3>{x.name}</h3>
+                <div className="track"><i className="bar" style={{ width: `${Number(x.rating) * 20}%` }} /></div>
+                <p>امتیاز {x.rating} از ۵</p>
+              </div>
             ))}
           </div>
           <table className="market-table card">

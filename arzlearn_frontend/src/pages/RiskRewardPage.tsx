@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero'
 import { useState } from 'react'
 import NumberField from '../components/NumberField'
 import { useSEO } from '../hooks/useSEO'
@@ -16,7 +17,7 @@ export default function RiskRewardPage() {
 
   return (
     <div className="container">
-      <h1>ماشین حساب ریسک به ریوارد</h1>
+      <PageHero icon="calc" title="ماشین حساب ریسک به ریوارد" text="قبل از ورود، نسبت سود به ضرر را ببین" />
       <div className="calc">
       <div className="card calc__form">
         <NumberField label="قیمت ورود" value={entry} onChange={setEntry} />

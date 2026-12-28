@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero'
 import { useEffect, useState } from 'react'
 import apiClient from '../api/client'
 import { useSEO } from '../hooks/useSEO'
@@ -12,11 +13,20 @@ export default function WhalesPage() {
     apiClient.get<Transfer[]>('/extras/whales/').then((r) => setItems(r.data)).catch(() => setItems([]))
   }, [])
 
+  const total = (incoming: boolean) => `$${new Intl.NumberFormat('en-US', { notation: 'compact' })
+    .format((items ?? []).filter((t) => t.incoming === incoming).reduce((sum, t) => sum + t.usd, 0))}`
+
   return (
     <div className="container">
-      <h1>ردیاب نهنگ‌ها</h1>
+      <PageHero icon="whale" title="ردیاب نهنگ‌ها" text="جابه‌جایی‌های بزرگ کیف پول‌ها" />
       <p className="text-muted">جابه‌جایی‌های بزرگ کیف پول‌های تحت نظر در ۷ روز اخیر. انتقال لزوماً به معنی خرید یا فروش نیست.</p>
       {items === null ? <p>در حال بارگذاری...</p> : items.length === 0 ? <p>هنوز انتقالی ثبت نشده است.</p> : null}
+      {!!items?.length && (
+        <div className="market-grid">
+          <div className="card stat"><p>مجموع دریافت</p><strong dir="ltr">{total(true)}</strong></div>
+          <div className="card stat"><p>مجموع ارسال</p><strong dir="ltr">{total(false)}</strong></div>
+        </div>
+      )}
       <div style={{ overflowX: 'auto' }}>
         <table className="market-table card">
           <tbody>
