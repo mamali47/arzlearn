@@ -26,6 +26,7 @@ export default function PricePage() {
 
   const title = price ? `قیمت ${price.name_fa} امروز` : 'قیمت لحظه‌ای'
   useSEO({
+    enabled: !!price,
     title,
     description: price ? `قیمت ${price.name_fa} (${price.symbol}) به دلار در ارزلرن.` : undefined,
   })

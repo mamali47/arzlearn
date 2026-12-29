@@ -27,7 +27,7 @@ export default function MarketNav() {
       </div>
       {open >= 0 && (
         <div className="market-nav__panel">
-          {GROUPS[open][2].map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(-1)}>{label}</NavLink>)}
+          {GROUPS[open][2].map(([to, label]) => <NavLink key={to} to={`${to}/`} onClick={() => setOpen(-1)}>{label}</NavLink>)}
         </div>
       )}
     </nav>

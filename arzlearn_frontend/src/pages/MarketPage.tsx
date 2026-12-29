@@ -1,6 +1,6 @@
 import PageHero from '../components/PageHero'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../components/SiteLink'
 import { fetchMarket, type Market } from '../api/market'
 import { Donut, FearGauge } from '../components/Gauges'
 import type { Price } from '../api/types'

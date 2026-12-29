@@ -15,7 +15,7 @@ interface Summary {
 }
 const EMPTY = { symbol: '', side: 'long', entry: '', exit: '', quantity: '', date: new Date().toLocaleDateString('en-CA'), note: '' }
 const FIELDS = [['symbol', 'نماد', 'text'], ['entry', 'قیمت ورود', 'number'], ['exit', 'قیمت خروج (اختیاری)', 'number'],
-  ['quantity', 'حجم', 'number'], ['date', 'تاریخ', 'date'], ['note', 'یادداشت', 'text']] as const
+  ['quantity', 'تعداد واحد ارز (نه دلار، نه لات)', 'number'], ['date', 'تاریخ', 'date'], ['note', 'یادداشت', 'text']] as const
 
 export default function JournalPage() {
   const { user } = useAuth()
@@ -26,7 +26,7 @@ export default function JournalPage() {
   const [page, setPage] = useState(1)
   const [more, setMore] = useState(false)
   const [error, setError] = useState('')
-  useSEO({ title: 'ژورنال معاملاتی' })
+  useSEO({ noindex: true, title: 'ژورنال معاملاتی' })
 
   const load = () => Promise.all([
     apiClient.get(`/tools/trades/?page=${page}`).then((r) => { setTrades(r.data.results); setMore(!!r.data.next) }),
@@ -83,6 +83,7 @@ export default function JournalPage() {
       </div>
       <button className="market-btn" onClick={save}>{editing ? 'ذخیره تغییرات' : 'ثبت معامله'}</button>{' '}
       <button className="market-btn" onClick={download}>خروجی CSV</button>
+      <p className="text-muted">مثال: برای خرید نیم بیت‌کوین عدد 0.5 را بنویس. سود = (خروج − ورود) × تعداد. اهرم جداگانه ضرب نمی‌شود.</p>
       {error && <p>{error}</p>}
       <div style={{ overflowX: 'auto' }}>
         <table className="market-table card">

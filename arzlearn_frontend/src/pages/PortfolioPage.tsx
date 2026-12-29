@@ -20,7 +20,7 @@ export default function PortfolioPage() {
   const [amount, setAmount] = useState('')
   const [exchange, setExchange] = useState('')
   const [error, setError] = useState('')
-  useSEO({ title: 'پورتفولیوی مجازی' })
+  useSEO({ noindex: true, title: 'پورتفولیوی مجازی' })
 
   const load = () => apiClient.get<Holding[]>('/tools/holdings/').then((r) => setItems(r.data))
   useEffect(() => { if (user) load().catch(() => setError('دریافت اطلاعات ناموفق بود.')) }, [user])

@@ -1,0 +1,45 @@
+# کپی در /etc/nginx/sites-available/arzlearn ؛ مسیرها و ADMIN_URL را با سرور خودت هماهنگ کن.
+server {
+    listen 80;
+    server_name arzlearn.ir www.arzlearn.ir;
+    return 301 https://arzlearn.ir$request_uri;
+}
+server {
+    listen 443 ssl http2;
+    server_name www.arzlearn.ir;
+    ssl_certificate     /etc/letsencrypt/live/arzlearn.ir/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/arzlearn.ir/privkey.pem;
+    return 301 https://arzlearn.ir$request_uri;
+}
+server {
+    listen 443 ssl http2;
+    server_name arzlearn.ir;
+    ssl_certificate     /etc/letsencrypt/live/arzlearn.ir/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/arzlearn.ir/privkey.pem;
+    root /var/www/arzlearn_frontend/dist;
+    index index.html;
+    absolute_redirect off;
+    client_max_body_size 50m;
+
+    location ~ /\. { return 404; }
+    location ~ ^/(api|ckeditor5|static|media|admin)/ { proxy_pass http://127.0.0.1:8000; include proxy_params; }
+    location ~ ^/(sitemap[a-z-]*\.xml|robots\.txt|rss\.xml)$ { proxy_pass http://127.0.0.1:8000; include proxy_params; }
+    location /ws/ {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        include proxy_params;
+    }
+    location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; try_files $uri =404; }
+
+    # صفحه‌های حذف‌شده
+    location ~ ^/price/(dollar|gold)(/|$) { return 410; }
+    # مسیرهای خصوصی/پویا که فایل ایستا ندارند
+    location ~ ^/(profile|portfolio|journal|alerts|watchlist|leaderboard|payment-result|quizzes/[0-9]+|price/[a-z0-9-]+)(/|$) {
+        try_files $uri $uri/index.html /app.html;
+    }
+    location / { try_files $uri $uri/ =404; }
+    error_page 404 /404.html;
+    location = /404.html { internal; }
+}

@@ -17,7 +17,7 @@ export default function AlertsPage() {
   const [direction, setDirection] = useState('above')
   const [target, setTarget] = useState('')
   const [error, setError] = useState('')
-  useSEO({ title: 'هشدار قیمت' })
+  useSEO({ noindex: true, title: 'هشدار قیمت' })
 
   const load = () => apiClient.get<Alert[]>('/tools/alerts/').then((r) => setItems(r.data))
   useEffect(() => { if (user) load().catch(() => {}) }, [user])

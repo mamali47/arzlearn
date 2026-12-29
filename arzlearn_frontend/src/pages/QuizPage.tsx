@@ -1,3 +1,4 @@
+import { useSEO } from '../hooks/useSEO'
 import { Donut } from '../components/Gauges'
 import LoginGate from '../components/LoginGate'
 import { useEffect, useState } from 'react'
@@ -12,6 +13,7 @@ interface Result { attempt: number; score: number; passed: boolean }
 export default function QuizPage() {
   const { id } = useParams()
   const { user } = useAuth()
+  useSEO({ noindex: true, title: 'آزمون' })
   const [quiz, setQuiz] = useState<Quiz | null>(null)
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [result, setResult] = useState<Result | null>(null)

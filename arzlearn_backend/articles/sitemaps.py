@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 from django.contrib.sitemaps import Sitemap
 from django.utils import timezone
 
+from arzlearn.public_pages import PUBLIC_PAGES
 from arzlearn.seo import encode_path, page_path, site_url
 
 from .models import Article, Category, Tag
@@ -109,6 +110,7 @@ class StaticViewSitemap(BaseSitemap):
             ('/', 1.0, 'hourly'),
             ('/about', 0.5, 'monthly'),
             ('/economic-calendar', 0.7, 'daily'),
+            *((f'/{slug}', 0.6, 'daily') for slug in PUBLIC_PAGES),
         ]
 
     def location(self, item):

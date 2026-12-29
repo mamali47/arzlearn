@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from './SiteLink'
 import { usePrices } from '../hooks/usePrices'
 import { useAutoScroll } from '../hooks/useAutoScroll'
 import { useAuth } from '../context/AuthContext'

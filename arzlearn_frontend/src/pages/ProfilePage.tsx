@@ -23,7 +23,7 @@ const MISSIONS = {
 export default function ProfilePage() {
   const { user } = useAuth()
   const [p, setP] = useState<Profile | null>(null)
-  useSEO({ title: 'پروفایل من' })
+  useSEO({ noindex: true, title: 'پروفایل من' })
   useEffect(() => {
     if (user) apiClient.get<Profile>('/rewards/profile/').then((r) => setP(r.data)).catch(() => {})
   }, [user])

@@ -39,6 +39,8 @@ from arzlearn.seo import (
     website_schema,
 )
 from articles.models import Article, Category
+from arzlearn.public_pages import PUBLIC_PAGES
+from django.utils.html import format_html_join
 
 # نشانه‌ای که در خروجی این دستور گذاشته می‌شود تا بتوانیم فایل ساخته‌شده‌ی
 # خودمان را از فایل اصلیِ Vite تشخیص دهیم.
@@ -212,6 +214,7 @@ class Command(BaseCommand):
         base = {
             'assets': self.assets,
             'site_url': self.site_url,
+            'section_links': [(slug, page[0]) for slug, page in PUBLIC_PAGES.items()],
             'canonical_url': absolute_url(route),
             'og_image': self.default_og,
             'ga_id': GA_ID,
@@ -511,6 +514,31 @@ class Command(BaseCommand):
             ],
         })
         count += 1
+
+        # لینک‌های داخلی واقعی، تا گوگل صفحه‌ی ارزها و مقاله‌ها را پیدا کند
+        from glossary.models import Term
+        from prices.models import Price
+        bodies = {
+            'prices': format_html_join('', '<p><a href="/price/{}/">قیمت {}</a></p>',
+                                       Price.objects.filter(is_active=True).values_list('slug', 'name_fa')),
+            'glossary': format_html_join('', '<h2>{}</h2><p>{}</p>',
+                                         Term.objects.filter(is_active=True).values_list('title', 'definition')),
+        }
+        for route, (heading, description) in PUBLIC_PAGES.items():
+            self.render('articles/prerender_simple.html', f'/{route}', {
+                'page_title': f'{heading} | ارزلرن',
+                'page_description': description,
+                'heading': heading,
+                'body_html': bodies.get(route, ''),
+                'json_ld_blocks': [json_ld(breadcrumb_schema([('ارزلرن', '/'), (heading, f'/{route}')]))],
+            })
+            count += 1
+
+        # پوسته‌ی خالی برای مسیرهای خصوصی (بدون canonical صفحه‌ی اصلی)
+        with open(os.path.join(self.dist_path, 'app.html'), 'w', encoding='utf-8') as f:
+            f.write(_read_template_html(self.dist_path).replace(
+                'content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"',
+                'content="noindex, follow"'))
 
         for route, heading, description in NOINDEX_PAGES:
             self.render('articles/prerender_simple.html', f'/{route}', {

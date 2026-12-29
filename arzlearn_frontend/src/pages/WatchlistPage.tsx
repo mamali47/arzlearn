@@ -14,7 +14,7 @@ export default function WatchlistPage() {
   const { user } = useAuth()
   const { prices } = usePrices()
   const [slugs, setSlugs] = useState<string[]>([])
-  useSEO({ title: 'واچ‌لیست من' })
+  useSEO({ noindex: true, title: 'واچ‌لیست من' })
 
   useEffect(() => {
     if (user) fetchWatchlist().then(setSlugs).catch(() => {})

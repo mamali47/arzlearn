@@ -9,6 +9,7 @@
         <nav aria-label="پیوندهای اصلی">
           <a href="/">صفحه اصلی</a>
           {% for category in categories %}<a href="/category/{{ category.slug }}/">{{ category.name }}</a>{% endfor %}
+          {% for slug, label in section_links %}<a href="/{{ slug }}/">{{ label }}</a>{% endfor %}
         </nav>
       </div>
 {% endblock %}

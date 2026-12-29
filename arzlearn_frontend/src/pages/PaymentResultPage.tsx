@@ -1,7 +1,9 @@
+import { useSEO } from '../hooks/useSEO'
 import { Link, useSearchParams } from 'react-router-dom'
 
 export default function PaymentResultPage() {
   const [params] = useSearchParams()
+  useSEO({ noindex: true, title: 'نتیجه پرداخت' })
   const status = params.get('status')
   return (
     <div className="container">
