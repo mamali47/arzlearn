@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import Icon, { type IconName } from './Icon'
 import './MarketNav.css'
 
-const GROUPS: [IconName, string, [string, string][]][] = [
+export const GROUPS: [IconName, string, [string, string][]][] = [
   ['market', 'بازار', [['/prices', 'قیمت لحظه‌ای'], ['/market', 'داشبورد بازار'], ['/compare', 'مقایسه ارزها'], ['/whales', 'ردیاب نهنگ'], ['/exchanges', 'مقایسه صرافی‌ها']]],
   ['calc', 'ابزارها', [['/portfolio', 'پورتفولیو'], ['/journal', 'ژورنال معاملاتی'], ['/alerts', 'هشدار قیمت'], ['/watchlist', 'واچ‌لیست'], ['/lot-size', 'لات سایز'], ['/risk-reward', 'ریسک به ریوارد']]],
   ['quiz', 'یادگیری', [['/quizzes', 'آزمون‌ها'], ['/glossary', 'واژه‌نامه'], ['/books', 'کتاب‌ها']]],
